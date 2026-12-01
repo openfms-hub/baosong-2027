@@ -217,6 +217,135 @@
     color: #334155;
   }
   .detail-btn:hover { background: #f1f5f9; }
+  .mobile-sort-wrap { display: none; }
+  .mobile-cards { display: none; }
+  .m-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .m-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .m-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.35;
+  }
+  .m-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .m-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+    border-radius: 8px;
+    padding: 8px 4px;
+    margin: 10px 0;
+    text-align: center;
+  }
+  .m-metric-label {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .m-metric-val {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+  }
+  .m-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--text);
+  }
+  .m-row {
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+  }
+  .m-row-k {
+    color: var(--muted);
+    flex-shrink: 0;
+    width: 66px;
+  }
+  .m-row-v {
+    flex: 1;
+    min-width: 0;
+    word-break: break-word;
+  }
+  .m-actions {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .m-link-pill {
+    font-size: 12px;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 4px 9px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .m-link-pill.is-2027 {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .m-actions .detail-btn {
+    margin-left: auto;
+    padding: 5px 12px;
+    font-weight: 500;
+  }
+  @media (max-width: 768px) {
+    .container { padding: 14px 12px 36px; }
+    header { padding: 18px 16px; border-radius: 12px; margin-bottom: 14px; }
+    header h1 { font-size: 18px; line-height: 1.35; }
+    header p { font-size: 12.5px; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi-card { padding: 12px; }
+    .kpi-card:last-child { grid-column: span 2; }
+    .kpi-value { font-size: 20px; }
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .toolbar input { grid-column: span 2; min-width: 0; width: 100%; }
+    .toolbar select { width: 100%; min-width: 0; }
+    .mobile-sort-wrap { display: block; grid-column: span 2; }
+    .toolbar .btn { width: 100%; justify-content: center; }
+    .count-info { grid-column: span 2; margin-left: 0; }
+    .table-wrap { display: none; }
+    .mobile-cards { display: flex; flex-direction: column; gap: 10px; }
+    .modal-backdrop { padding: 10px; }
+    .modal { padding: 18px 14px; max-height: 90vh; }
+    .modal-head h2 { font-size: 17px; }
+    .kv-grid { grid-template-columns: 1fr; gap: 4px; }
+    .kv-k { font-size: 12px; margin-top: 6px; }
+    .kv-v { font-size: 13.5px; padding-bottom: 6px; border-bottom: 1px dashed #f1f5f9; }
+  }
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -319,10 +448,21 @@
       <option value="俄语">含俄语</option>
       <option value="朝鲜语">含朝鲜语</option>
     </select>
+    <div class="mobile-sort-wrap">
+      <select id="mobileSort">
+        <option value="id:asc">排序：默认序号升序</option>
+        <option value="sw_applied:desc">排序：2026某外报名从高到低</option>
+        <option value="sw_admitted:desc">排序：2026某外录取从高到低</option>
+        <option value="sw_rate:desc">排序：录取占比从高到低</option>
+        <option value="sw_min_rank:asc">排序：最低排名靠前优先</option>
+      </select>
+    </div>
     <button class="btn" id="resetBtn">重置</button>
     <button class="btn btn-primary" id="exportCsvBtn">导出当前筛选 CSV</button>
     <span class="count-info" id="countInfo"></span>
   </section>
+
+  <section class="mobile-cards" id="mobileCards"></section>
 
   <section class="table-wrap">
     <table>
@@ -495,6 +635,69 @@ function renderTable() {
       </tr>
     `;
   }).join('');
+
+  const mobileCards = document.getElementById('mobileCards');
+  mobileCards.innerHTML = rows.map(s => {
+    const batchBadge = s.batch_window.startsWith('早批')
+      ? `<span class="badge badge-early">早批</span>`
+      : `<span class="badge badge-late">中晚批</span>`;
+    const statusCls = s.source_url_2027 || (s.status_2027 && !s.status_2027.includes('待发布'))
+      ? 'badge-early'
+      : 'badge-wait';
+    return `
+      <article class="m-card">
+        <div class="m-card-head">
+          <div>
+            <div class="m-title">${s.id}. ${s.university}（${s.short_name}）</div>
+            <div class="uni-sub">${s.city} · ${s.tier}</div>
+          </div>
+          <div class="m-badges">
+            ${batchBadge}
+            <span class="badge ${statusCls}">${s.status_2027}</span>
+          </div>
+        </div>
+        <div class="m-metrics">
+          <div>
+            <div class="m-metric-label">某外报名</div>
+            <div class="m-metric-val">${s.sw_applied ?? '—'}</div>
+          </div>
+          <div>
+            <div class="m-metric-label">某外录取</div>
+            <div class="m-metric-val">${s.sw_admitted ?? '—'}</div>
+          </div>
+          <div>
+            <div class="m-metric-label">录取占比</div>
+            <div class="m-metric-val">${s.sw_rate}</div>
+          </div>
+          <div>
+            <div class="m-metric-label">最低排名</div>
+            <div class="m-metric-val">${s.sw_min_rank ?? '—'}</div>
+          </div>
+        </div>
+        <div class="m-rows">
+          <div class="m-row">
+            <span class="m-row-k">计划语种</span>
+            <span class="m-row-v"><strong>${s.plan_2026}</strong>｜${s.majors_2026}</span>
+          </div>
+          <div class="m-row">
+            <span class="m-row-k">报名安排</span>
+            <span class="m-row-v">${s.signup_window_2026}（${s.signup_platform}）</span>
+          </div>
+          <div class="m-row">
+            <span class="m-row-k">考核安排</span>
+            <span class="m-row-v"><span class="badge badge-exam">${s.exam_format}</span> ${s.exam_date_2026}</span>
+          </div>
+        </div>
+        <div class="m-actions">
+          ${s.source_url_2027 ? `<a class="m-link-pill is-2027" href="${s.source_url_2027}" target="_blank" rel="noopener">2027简章↗</a>` : ''}
+          <a class="m-link-pill" href="${s.source_url}" target="_blank" rel="noopener">2026简章↗</a>
+          ${s.column_url ? `<a class="m-link-pill" href="${s.column_url}" target="_blank" rel="noopener">专栏↗</a>` : ''}
+          ${s.chsi_url ? `<a class="m-link-pill" href="${s.chsi_url}" target="_blank" rel="noopener">阳光高考↗</a>` : ''}
+          <button class="detail-btn" onclick="openModal(${s.id})">查看详情</button>
+        </div>
+      </article>
+    `;
+  }).join('');
 }
 
 function openModal(id) {
@@ -546,6 +749,13 @@ document.querySelectorAll('thead th[data-sort]').forEach(th => {
   });
 });
 
+document.getElementById('mobileSort').addEventListener('change', e => {
+  const [k, dir] = e.target.value.split(':');
+  sortKey = k;
+  sortAsc = dir === 'asc';
+  renderTable();
+});
+
 ['searchInput', 'batchFilter', 'formatFilter', 'platformFilter', 'langFilter'].forEach(id => {
   document.getElementById(id).addEventListener('input', renderTable);
   document.getElementById(id).addEventListener('change', renderTable);
@@ -555,6 +765,7 @@ document.getElementById('resetBtn').onclick = () => {
   ['searchInput', 'batchFilter', 'formatFilter', 'platformFilter', 'langFilter'].forEach(id => {
     document.getElementById(id).value = '';
   });
+  document.getElementById('mobileSort').value = 'id:asc';
   sortKey = 'id'; sortAsc = true;
   renderTable();
 };
