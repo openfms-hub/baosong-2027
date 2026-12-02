@@ -873,7 +873,18 @@ document.getElementById('modalBackdrop').onclick = e => {
 const sponsorBackdrop = document.getElementById('sponsorBackdrop');
 const sponsorQrImg = document.getElementById('sponsorQrImg');
 const sponsorQrFallback = document.getElementById('sponsorQrFallback');
+function showQrImage() {
+  sponsorQrImg.style.display = 'block';
+  sponsorQrFallback.style.display = 'none';
+}
+function showQrFallback() {
+  sponsorQrImg.style.display = 'none';
+  sponsorQrFallback.style.display = 'block';
+}
 function openSponsorModal() {
+  if (sponsorQrImg.complete && sponsorQrImg.naturalWidth > 0) {
+    showQrImage();
+  }
   sponsorBackdrop.classList.add('open');
 }
 function closeSponsorModal() {
@@ -891,14 +902,12 @@ document.addEventListener('keydown', e => {
     closeSponsorModal();
   }
 });
-sponsorQrImg.onerror = () => {
-  sponsorQrImg.style.display = 'none';
-  sponsorQrFallback.style.display = 'block';
-};
-sponsorQrImg.onload = () => {
-  sponsorQrImg.style.display = 'block';
-  sponsorQrFallback.style.display = 'none';
-};
+sponsorQrImg.onerror = showQrFallback;
+sponsorQrImg.onload = showQrImage;
+if (sponsorQrImg.complete) {
+  if (sponsorQrImg.naturalWidth > 0) showQrImage();
+  else showQrFallback();
+}
 
 (function initPresence() {
   if (location.protocol === 'file:') return;
