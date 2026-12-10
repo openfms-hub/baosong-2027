@@ -6,7 +6,15 @@
     "unified_platform": "https://gaokao.chsi.com.cn/zzbm/bssbm/",
     "total_schools": 40,
     "generated_at": "2026-12-01",
-    "synced_at": "2026-12-07"
+    "last_check": "2026-12-10",
+    "published_2027": [
+      {
+        "id": 1,
+        "university": "北京大学",
+        "publish_date": "2026-12-10"
+      }
+    ],
+    "synced_at": "2026-12-10"
   },
   "schools": [
     {
@@ -37,18 +45,18 @@
       "source_url": "https://bkzs.pku.edu.cn/tzgg/d24d1f3ac99d4263bd2ab51442a7a7a8.htm",
       "column_url": "https://bkzs.pku.edu.cn/zslb/bss/index.htm",
       "chsi_url": "",
-      "status_2027": "待发布（监控中）",
-      "publish_date_2027": "",
-      "signup_window_2027": "",
-      "application_limit_2027": "",
+      "status_2027": "已发布（2026-12-10）",
+      "publish_date_2027": "2026-12-10",
+      "signup_window_2027": "2026-12-10 至 2026-12-18 24:00（12-21 12:00 前寄达纸质材料）",
+      "application_limit_2027": "未见明确院校数量限制；可填5个专业志愿，不调剂录取",
       "application_limit_count_2027": null,
-      "application_limit_note_2027": "",
-      "exam_date_2027": "",
-      "plan_2027": "",
-      "source_url_2027": "",
-      "notes_2027": "",
+      "application_limit_note_2027": "2027简章仅规定校内可填5个专业志愿（德语、法语、西班牙语、俄语、日语仅招第一志愿考生，不调剂），未写明可报高校数量；仍须服从报名系统与其他高校、考试时间约束。",
+      "exam_date_2027": "笔试 2027-01-03；面试 2027-01-03 至 01-05",
+      "plan_2027": "11个语种暂定上限合计约80人（宁缺毋滥）",
+      "source_url_2027": "https://bkzs.pku.edu.cn/tzgg/50ca2302318641ca945e9852e98e04a4.htm",
+      "notes_2027": "较2026年：报名提前约20天（12-10~12-18），笔试/面试提前约12天（2027-01-03起）；招生语种调整，新增希伯来语、越南语、梵语巴利语、印地语，取消泰语、印尼语、乌尔都语、葡萄牙语；德语上限由0-9维持、法语升至0-8；仍为笔试30%+面试70%、不调剂。",
       "exam_location_2026": "北京大学校内（北京市海淀区颐和园路5号，具体考场见网上打印通知）",
-      "exam_location_2027": ""
+      "exam_location_2027": "北京大学（具体以网上打印通知为准）"
     },
     {
       "id": 2,
