@@ -19,8 +19,18 @@
         "publish_date": "2026-12-08"
       },
       {
+        "id": 6,
+        "university": "浙江大学",
+        "publish_date": "2026-12-11"
+      },
+      {
         "id": 12,
         "university": "北京外国语大学",
+        "publish_date": "2026-12-11"
+      },
+      {
+        "id": 13,
+        "university": "上海外国语大学",
         "publish_date": "2026-12-11"
       }
     ],
@@ -260,18 +270,18 @@
       "source_url": "https://zdzsc.zju.edu.cn/2025/1212/c87249a3118365/page.htm",
       "column_url": "https://zdzsc.zju.edu.cn/87249/list.htm",
       "chsi_url": "https://gaokao.chsi.com.cn/zzbm/xxgk/detailXx.action?xxId=eceuhszmncjzamge",
-      "status_2027": "待发布（监控中）",
-      "publish_date_2027": "",
-      "signup_window_2027": "",
-      "application_limit_2027": "",
+      "status_2027": "已发布（2026-12-11）",
+      "publish_date_2027": "2026-12-11",
+      "signup_window_2027": "2026-12-11 至 2026-12-21 17:00（纸质材料 12-24 12:00 前寄达）",
+      "application_limit_2027": "未见明确院校数量限制；按中学语种对应专业报名（高起点报对应语种，零起点报外国语言文学类）",
       "application_limit_count_2027": null,
-      "application_limit_note_2027": "",
-      "exam_date_2027": "",
-      "plan_2027": "",
-      "source_url_2027": "",
-      "notes_2027": "",
+      "application_limit_note_2027": "2027简章未写明可报高校数量；招生专业按中学外语语种对应（英语→外国语言文学类，德/法/俄/西/日→对应语种专业），未再出现2026年“每位考生只能填报一个志愿”的表述。仍须服从报名系统与其他高校、考试时间约束。",
+      "exam_date_2027": "笔试 2027-01-05 14:00-16:00；面试 2027-01-12",
+      "plan_2027": "不超过52人（高起点德语≤8、法语≤8、俄语≤5、西班牙语≤3、日语≤3；零起点按外国语言文学类）",
+      "source_url_2027": "https://zdzsc.zju.edu.cn/2026/1211/c87249a3237755/page.htm",
+      "notes_2027": "较2026年：报名提前约18天（12-11~12-21），笔试提前约11天（2027-01-05），面试提前约6天（2027-01-12）；计划仍不超过52人但结构微调（德语≤8、法语≤8、俄语≤5、西语≤3、日语≤3）；计分维持零起点笔试40%+面试60%、高起点笔试30%+面试70%；测试地点明确为紫金港校区段永平教学楼（北教）。",
       "exam_location_2026": "浙江大学紫金港校区（浙江省杭州市西湖区余杭塘路866号，具体见准考证）",
-      "exam_location_2027": ""
+      "exam_location_2027": "浙江大学紫金港校区段永平教学楼（北教）（杭州市西湖区余杭塘路866号）"
     },
     {
       "id": 7,
@@ -547,18 +557,18 @@
       "source_url": "https://infoadm.shisu.edu.cn/_s4/aa/dd/c82a43741/page.psp",
       "column_url": "https://admissions.shisu.edu.cn",
       "chsi_url": "",
-      "status_2027": "待发布（监控中）",
-      "publish_date_2027": "",
-      "signup_window_2027": "",
-      "application_limit_2027": "",
+      "status_2027": "已发布（2026-12-11）",
+      "publish_date_2027": "2026-12-11",
+      "signup_window_2027": "截至 2026-12-24 17:00（阳光高考特殊类型平台，无需邮寄纸质材料）",
+      "application_limit_2027": "未见明确院校数量限制；英语考生最多可填8个专业志愿，小语种考生限对应语种专业",
       "application_limit_count_2027": null,
-      "application_limit_note_2027": "",
-      "exam_date_2027": "",
-      "plan_2027": "",
-      "source_url_2027": "",
-      "notes_2027": "",
+      "application_limit_note_2027": "2027简章仅规定校内专业志愿：考试语种为英语可最多选8个专业志愿，俄/德/法/西/日语考生仅能填报对应语种专业；未写明可报高校数量，不等于不限报，仍须服从报名系统与其他高校、考试时间约束。",
+      "exam_date_2027": "2027-01-02 至 01-03（语文150分+外语笔试含听力150分+外语口试100分）",
+      "plan_2027": "不超过280名（英语卓越拔尖人才班+其他外语类共约31个专业及方向）",
+      "source_url_2027": "https://admissions.shisu.edu.cn/46/b2/c632a214706/page.htm",
+      "notes_2027": "较2026年：报名截止由1月5日提前至12月24日17:00（提前约12天），考核提前至2027-01-02~03（2026为1月11-12日）；计划仍不超过280名；考核科目明确为语文150分+外语笔试（含听力）150分+外语口试100分；专业方向增至约31个，卓越学院各语种均可同时报名（非英语语种须加试英语口试）。",
       "exam_location_2026": "上海外国语大学松江校区（上海市松江区文翔路1550号）",
-      "exam_location_2027": ""
+      "exam_location_2027": "上海外国语大学松江校区（上海市松江区文翔路1550号）"
     },
     {
       "id": 14,
