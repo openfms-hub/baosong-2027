@@ -6,15 +6,25 @@
     "unified_platform": "https://gaokao.chsi.com.cn/zzbm/bssbm/",
     "total_schools": 40,
     "generated_at": "2026-12-01",
-    "last_check": "2026-12-10",
+    "last_check": "2026-12-11",
     "published_2027": [
       {
         "id": 1,
         "university": "北京大学",
         "publish_date": "2026-12-10"
+      },
+      {
+        "id": 2,
+        "university": "清华大学",
+        "publish_date": "2026-12-08"
+      },
+      {
+        "id": 12,
+        "university": "北京外国语大学",
+        "publish_date": "2026-12-11"
       }
     ],
-    "synced_at": "2026-12-10"
+    "synced_at": "2026-12-11"
   },
   "schools": [
     {
@@ -86,18 +96,18 @@
       "source_url": "https://join-tsinghua.edu.cn/info/1006/2129.htm",
       "column_url": "https://admission.join-tsinghua.edu.cn",
       "chsi_url": "",
-      "status_2027": "待发布（监控中）",
-      "publish_date_2027": "",
-      "signup_window_2027": "",
-      "application_limit_2027": "",
+      "status_2027": "已发布（2026-12-08）",
+      "publish_date_2027": "2026-12-08",
+      "signup_window_2027": "2026-12-08 至 2026-12-20（网上报名，无需邮寄材料）",
+      "application_limit_2027": "未见明确院校数量限制；简章未列校内专业志愿数（仅招日语专业）",
       "application_limit_count_2027": null,
-      "application_limit_note_2027": "",
-      "exam_date_2027": "",
-      "plan_2027": "",
-      "source_url_2027": "",
-      "notes_2027": "",
+      "application_limit_note_2027": "2027简章未写明可报高校数量；仅招日语专业，本科期间不得转入其他专业。未见明确数量不等于不限报，仍须服从报名系统与其他高校、考试时间约束。",
+      "exam_date_2027": "2027年1月上旬（笔试语文、数学、英语，通过后参加英语口语测试与综合面试）",
+      "plan_2027": "不超过30人（仅日语专业）",
+      "source_url_2027": "https://join-tsinghua.edu.cn/info/1033/2292.htm",
+      "notes_2027": "较2026年：简章发布提前至2026-12-08，报名提前约16天（12-08~12-20）；初审结果12月下旬公布，综合考核由1月中旬提前至1月上旬；招生计划仍不超过30人、仅日语专业且本科期间不得转专业；报名系统项目名称改为“2027年外语类保送生”。",
       "exam_location_2026": "清华大学校内（北京市海淀区清华园1号，具体教学楼见准考证）",
-      "exam_location_2027": ""
+      "exam_location_2027": "清华大学校内（北京市海淀区清华园1号，具体安排以报名系统通知为准）"
     },
     {
       "id": 3,
@@ -496,18 +506,18 @@
       "source_url": "https://joinus.bfsu.edu.cn/info/1033/10524.htm",
       "column_url": "https://xxgk.bfsu.edu.cn/info/1068/2254.htm",
       "chsi_url": "",
-      "status_2027": "待发布（监控中）",
-      "publish_date_2027": "",
-      "signup_window_2027": "",
-      "application_limit_2027": "",
+      "status_2027": "已发布（2026-12-11）",
+      "publish_date_2027": "2026-12-11",
+      "signup_window_2027": "2026-12-12 08:00 至 2026-12-20 24:00（网上报名，不接收纸质材料）",
+      "application_limit_2027": "未见明确院校数量限制；校内A段限填1个专业、B段可选报全部保送生招生专业",
       "application_limit_count_2027": null,
-      "application_limit_note_2027": "",
-      "exam_date_2027": "",
-      "plan_2027": "",
-      "source_url_2027": "",
-      "notes_2027": "",
+      "application_limit_note_2027": "2027简章仅规定校内A/B段专业志愿规则（A段限1个专业、B段可选报所有保送生招生专业），未写明可报高校数量；这不等于不限报，仍须服从报名系统与其他高校、考试时间约束。",
+      "exam_date_2027": "2027年1月中上旬（语文笔试200分、外语笔试200分、口试面试100分，具体见报名系统）",
+      "plan_2027": "不超过220人（含竞赛类；外语类39个专业及方向）",
+      "source_url_2027": "https://joinus.bfsu.edu.cn/info/1033/17274.htm",
+      "notes_2027": "较2026年：报名提前约3周（由1月1-5日改为12月12-20日）；考试由1月10-11日调整为“2027年1月中上旬”，具体日期待报名系统通知；计划仍不超过220人（含竞赛类），外语类专业方向由41个调整为39个；考核科目明确为语文笔试200分+外语笔试200分+口试面试100分，A段19个专业总分达260分按志愿录取、B段可全专业选报。",
       "exam_location_2026": "北京外国语大学东校区逸夫楼（海淀区西三环北路2号；报到：东校区中文学院楼一层大厅）",
-      "exam_location_2027": ""
+      "exam_location_2027": "北京外国语大学东校区逸夫楼（北京市海淀区西三环北路2号）"
     },
     {
       "id": 13,
