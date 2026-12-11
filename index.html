@@ -278,6 +278,18 @@
   .badge-wait { background: var(--accent-soft); color: var(--accent); }
   .badge-limit { background: #fef2f2; color: #b91c1c; }
   .badge-unknown { background: #f1f5f9; color: #475569; }
+  .badge-2027 { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+  tr.row-2027 > td { background: #f0fdfa; border-bottom: 1px solid #99f6e4; border-left: 3px solid #10b981; padding-top: 9px; padding-bottom: 9px; }
+  tr.row-2027:hover > td { background: #ecfdf5; }
+  .y2027-band { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; font-size: 12.5px; color: #115e59; }
+  .y2027-band-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .y2027-band-note { color: #64748b; font-size: 11.5px; }
+  .y2027-item b { color: #0f766e; margin-right: 5px; }
+  .y2027-item-wide { flex: 1 1 100%; color: #475569; }
+  .m-2027 { margin-top: 10px; border: 1px solid #99f6e4; background: #f0fdfa; border-radius: 10px; padding: 10px; }
+  .m-2027-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .m-2027-head .uni-sub { margin: 0; }
+  .kv-section { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 2px; padding: 7px 10px; border-radius: 8px; background: #f0fdfa; border: 1px solid #99f6e4; color: #115e59; font-size: 12.5px; font-weight: 600; }
   .uni-name {
     font-weight: 600;
     color: #0f172a;
@@ -617,6 +629,11 @@
       <option value="limited">仅看明确限报数量</option>
       <option value="unspecified">仅看未见明确限报</option>
     </select>
+    <select id="pubFilter">
+      <option value="">全部2027简章状态</option>
+      <option value="published">已发布2027简章</option>
+      <option value="pending">2027待发布</option>
+    </select>
     <select id="langFilter">
       <option value="">全部招生语种</option>
       <option value="日语">含日语</option>
@@ -634,6 +651,7 @@
         <option value="sw_rate:desc">排序：录取占比从高到低</option>
         <option value="sw_min_rank:asc">排序：最低排名靠前优先</option>
         <option value="application_limit_count_2026:asc">排序：明确限报数量从少到多</option>
+        <option value="publish_date_2027:desc">排序：2027简章最新发布优先</option>
       </select>
     </div>
     <button class="btn" id="resetBtn">重置</button>
@@ -722,6 +740,7 @@ function getFiltered() {
   const fmt = document.getElementById('formatFilter').value;
   const plat = document.getElementById('platformFilter').value;
   const limit = document.getElementById('limitFilter').value;
+  const pub = document.getElementById('pubFilter').value;
   const lang = document.getElementById('langFilter').value;
 
   return DATA.filter(s => {
@@ -733,9 +752,16 @@ function getFiltered() {
     if (plat && !s.signup_platform.includes(plat)) return false;
     if (limit === 'limited' && s.application_limit_count_2026 == null) return false;
     if (limit === 'unspecified' && s.application_limit_count_2026 != null) return false;
+    if (pub === 'published' && !has2027(s)) return false;
+    if (pub === 'pending' && has2027(s)) return false;
     if (lang && !s.majors_2026.includes(lang)) return false;
     if (q) {
-      const hay = [s.university, s.short_name, s.city, s.tier, s.majors_2026, s.exam_subjects, s.exam_location_2026, s.plan_2026, s.application_limit_2026, s.application_limit_note_2026].join(' ').toLowerCase();
+      const hay = [
+        s.university, s.short_name, s.city, s.tier, s.majors_2026, s.exam_subjects, s.exam_location_2026,
+        s.plan_2026, s.application_limit_2026, s.application_limit_note_2026,
+        s.status_2027, s.publish_date_2027, s.plan_2027, s.signup_window_2027, s.exam_date_2027,
+        s.exam_location_2027, s.application_limit_2027, s.application_limit_note_2027, s.notes_2027
+      ].join(' ').toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -762,6 +788,7 @@ function renderKPIs(rows) {
   const interviewOnly = rows.filter(r => r.exam_format.includes('无笔试')).length;
   const chsiCount = rows.filter(r => r.signup_platform.includes('阳光高考')).length;
   const explicitLimitCount = rows.filter(r => r.application_limit_count_2026 != null).length;
+  const publishedCount = rows.filter(r => has2027(r)).length;
 
   document.getElementById('kpis').innerHTML = `
     <div class="kpi-card">
@@ -785,6 +812,11 @@ function renderKPIs(rows) {
       <div class="kpi-sub">其余采用高校自建系统或邮箱</div>
     </div>
     <div class="kpi-card">
+      <div class="kpi-label">2027简章已发布</div>
+      <div class="kpi-value" style="color:#047857">${publishedCount} <span style="font-size:13px;font-weight:400;color:#64748b">/ ${rows.length} 所</span></div>
+      <div class="kpi-sub">${publishedCount ? rows.filter(r => has2027(r)).map(r => r.short_name || r.university).join('、') + ' · 卡片内绿色区块为2027数据' : '暂未命中，每日 09:00 自动巡检'}</div>
+    </div>
+    <div class="kpi-card">
       <div class="kpi-label">2026明确院校限报高校</div>
       <div class="kpi-value">${explicitLimitCount} 所</div>
       <div class="kpi-sub">其余 ${rows.length - explicitLimitCount} 所未见明确数量 ≠ 不限报</div>
@@ -795,6 +827,54 @@ function renderKPIs(rows) {
       <div class="kpi-sub">另有广外仅笔试、其余笔试+面试</div>
     </div>
   `;
+}
+
+function has2027(s) {
+  return !!(s && s.source_url_2027 && String(s.source_url_2027).trim());
+}
+
+function render2027Band(s) {
+  const limitText = s.application_limit_2027 || '未见明确院校数量限制（仍须以报名系统为准）';
+  return `
+    <tr class="row-2027">
+      <td colspan="12">
+        <div class="y2027-band">
+          <div class="y2027-band-title">
+            <span class="badge badge-2027">2027 最新简章</span>
+            <span class="y2027-band-note">${s.publish_date_2027 || ''} 发布 · 以下为 2027 数据，与上方 2026 基准分列</span>
+          </div>
+          <div class="y2027-item"><b>报名</b>${s.signup_window_2027 || '以简章为准'}</div>
+          <div class="y2027-item"><b>考核</b>${s.exam_date_2027 || '以简章为准'}</div>
+          <div class="y2027-item"><b>计划</b>${s.plan_2027 || '以简章为准'}</div>
+          <div class="y2027-item"><b>院校限报</b>${limitText}</div>
+          ${s.exam_location_2027 ? `<div class="y2027-item"><b>考试地点</b>${s.exam_location_2027}</div>` : ''}
+          ${s.notes_2027 ? `<div class="y2027-item y2027-item-wide"><b>较2026变化</b>${s.notes_2027}</div>` : ''}
+          <div class="y2027-item"><a href="${s.source_url_2027}" target="_blank" rel="noopener" style="color:#047857;font-weight:600">2027简章原文 ↗</a></div>
+        </div>
+      </td>
+    </tr>`;
+}
+
+function render2027Card(s) {
+  const limitText = s.application_limit_2027 || '未见明确院校数量限制';
+  return `
+    <div class="m-2027">
+      <div class="m-2027-head">
+        <span class="badge badge-2027">2027 最新简章</span>
+        <span class="uni-sub">${s.publish_date_2027 || ''} 发布 · 与上方 2026 基准分列</span>
+      </div>
+      <div class="m-rows">
+        <div class="m-row"><span class="m-row-k">2027报名</span><span class="m-row-v">${s.signup_window_2027 || '以简章为准'}</span></div>
+        <div class="m-row"><span class="m-row-k">2027考核</span><span class="m-row-v">${s.exam_date_2027 || '以简章为准'}</span></div>
+        <div class="m-row"><span class="m-row-k">2027计划</span><span class="m-row-v">${s.plan_2027 || '以简章为准'}</span></div>
+        <div class="m-row"><span class="m-row-k">院校限报</span><span class="m-row-v">${limitText}</span></div>
+        ${s.exam_location_2027 ? `<div class="m-row"><span class="m-row-k">考试地点</span><span class="m-row-v">${s.exam_location_2027}</span></div>` : ''}
+        ${s.notes_2027 ? `<div class="m-row"><span class="m-row-k">较2026变化</span><span class="m-row-v">${s.notes_2027}</span></div>` : ''}
+      </div>
+      <div class="m-actions" style="border-top-color:#99f6e4">
+        <a class="m-link-pill is-2027" href="${s.source_url_2027}" target="_blank" rel="noopener">2027简章原文↗</a>
+      </div>
+    </div>`;
 }
 
 function renderTable() {
@@ -844,11 +924,12 @@ function renderTable() {
             ${s.chsi_url ? `<a href="${s.chsi_url}" target="_blank" rel="noopener">阳光高考↗</a>` : ''}
           </div>
           <div style="margin-top:6px;display:flex;gap:6px;align-items:center;">
-            <span class="badge ${s.source_url_2027 || (s.status_2027 && !s.status_2027.includes('待发布')) ? 'badge-early' : 'badge-wait'}">${s.status_2027}</span>
+            <span class="badge ${s.source_url_2027 ? 'badge-2027' : ((s.status_2027 && !s.status_2027.includes('待发布')) ? 'badge-early' : 'badge-wait')}">${s.status_2027}</span>
             <button class="detail-btn" onclick="openModal(${s.id})">详情</button>
           </div>
         </td>
       </tr>
+      ${has2027(s) ? render2027Band(s) : ''}
     `;
   }).join('');
 
@@ -857,9 +938,9 @@ function renderTable() {
     const batchBadge = s.batch_window.startsWith('早批')
       ? `<span class="badge badge-early">早批</span>`
       : `<span class="badge badge-late">中晚批</span>`;
-    const statusCls = s.source_url_2027 || (s.status_2027 && !s.status_2027.includes('待发布'))
-      ? 'badge-early'
-      : 'badge-wait';
+    const statusCls = s.source_url_2027
+      ? 'badge-2027'
+      : (s.status_2027 && !s.status_2027.includes('待发布')) ? 'badge-early' : 'badge-wait';
     return `
       <article class="m-card">
         <div class="m-card-head">
@@ -912,6 +993,7 @@ function renderTable() {
             <span class="m-row-v">${s.exam_location_2026 || '—'}</span>
           </div>
         </div>
+        ${has2027(s) ? render2027Card(s) : ''}
         <div class="m-actions">
           ${s.source_url_2027 ? `<a class="m-link-pill is-2027" href="${s.source_url_2027}" target="_blank" rel="noopener">2027简章↗</a>` : ''}
           <a class="m-link-pill" href="${s.source_url}" target="_blank" rel="noopener">2026简章↗</a>
@@ -929,7 +1011,7 @@ function openModal(id) {
   if (!s) return;
   document.getElementById('modalTitle').textContent = `${s.id}. ${s.university}（${s.short_name}）`;
   document.getElementById('modalSub').textContent = `${s.city} · ${s.tier} · ${s.batch_window}`;
-  const pairs = [
+  const pairs2026 = [
     ['2026某外录取表现', `报名 ${s.sw_applied ?? '—'} ｜ 录取 ${s.sw_admitted ?? '—'} ｜ 占比 ${s.sw_rate} ｜ 最低排名 ${s.sw_min_rank ?? '—'}`],
     ['2026简章发布日期', s.publish_date_2026],
     ['2026招生计划', s.plan_2026],
@@ -947,6 +1029,8 @@ function openModal(id) {
     ['2026简章主链接', `<a href="${s.source_url}" target="_blank" rel="noopener">${s.source_url}</a>`],
     ['专栏/备用链接', s.column_url ? `<a href="${s.column_url}" target="_blank" rel="noopener">${s.column_url}</a>` : '—'],
     ['阳光高考原文', s.chsi_url ? `<a href="${s.chsi_url}" target="_blank" rel="noopener">${s.chsi_url}</a>` : '—'],
+  ];
+  const pairs2027 = [
     ['2027追踪状态', s.status_2027],
     ['2027简章发布日期', s.publish_date_2027 || '—'],
     ['2027招生计划', s.plan_2027 || '—'],
@@ -958,10 +1042,15 @@ function openModal(id) {
     ['2027简章链接', s.source_url_2027 ? `<a href="${s.source_url_2027}" target="_blank" rel="noopener">${s.source_url_2027}</a>` : '—'],
     ['2027对比备注', s.notes_2027 || '—'],
   ];
-  document.getElementById('modalBody').innerHTML = pairs.map(([k, v]) => `
+  const renderPair = ([k, v]) => `
     <div class="kv-k">${k}</div>
     <div class="kv-v">${v}</div>
-  `).join('');
+  `;
+  const has2027Now = has2027(s);
+  document.getElementById('modalBody').innerHTML =
+    pairs2026.map(renderPair).join('') +
+    `<div class="kv-section"><span class="badge ${has2027Now ? 'badge-2027' : 'badge-wait'}">2027 ${has2027Now ? '最新简章' : '待发布'}</span>${has2027Now ? '以下为 2027 简章信息，与上方 2026 基准分列' : '尚未发布，以下为追踪状态'}</div>` +
+    pairs2027.map(renderPair).join('');
   document.getElementById('modalBackdrop').classList.add('open');
 }
 
@@ -1100,13 +1189,13 @@ document.getElementById('mobileSort').addEventListener('change', e => {
   renderTable();
 });
 
-['searchInput', 'batchFilter', 'formatFilter', 'platformFilter', 'limitFilter', 'langFilter'].forEach(id => {
+['searchInput', 'batchFilter', 'formatFilter', 'platformFilter', 'limitFilter', 'pubFilter', 'langFilter'].forEach(id => {
   document.getElementById(id).addEventListener('input', renderTable);
   document.getElementById(id).addEventListener('change', renderTable);
 });
 
 document.getElementById('resetBtn').onclick = () => {
-  ['searchInput', 'batchFilter', 'formatFilter', 'platformFilter', 'limitFilter', 'langFilter'].forEach(id => {
+  ['searchInput', 'batchFilter', 'formatFilter', 'platformFilter', 'limitFilter', 'pubFilter', 'langFilter'].forEach(id => {
     document.getElementById(id).value = '';
   });
   document.getElementById('mobileSort').value = 'id:asc';
@@ -1122,7 +1211,11 @@ document.getElementById('exportCsvBtn').onclick = () => {
     ['publish_date_2026', '2026发布日期'], ['plan_2026', '2026招生计划'], ['majors_2026', '2026招生专业'], ['signup_platform', '2026报名渠道'],
     ['signup_window_2026', '2026报名时间'], ['application_limit_2026', '2026院校限报规则（非专业志愿数）'], ['application_limit_count_2026', '2026院校限报数量（含本校）'], ['application_limit_note_2026', '2026限报依据与提示'],
     ['exam_format', '2026考核形式'], ['exam_subjects', '2026考核科目'], ['exam_date_2026', '2026考核时间'], ['exam_location_2026', '2026考试地址'],
-    ['scoring_rule', '计分与录取规则'], ['major_transfer_rule', '转专业规定'], ['source_url', '2026简章链接'], ['status_2027', '2027追踪状态']
+    ['scoring_rule', '计分与录取规则'], ['major_transfer_rule', '转专业规定'], ['source_url', '2026简章链接'],
+    ['status_2027', '2027追踪状态'], ['publish_date_2027', '2027发布日期'], ['plan_2027', '2027招生计划'],
+    ['signup_window_2027', '2027报名时间'], ['exam_date_2027', '2027考核时间'], ['exam_location_2027', '2027考试地址'],
+    ['application_limit_2027', '2027院校限报规则'], ['application_limit_count_2027', '2027院校限报数量'],
+    ['application_limit_note_2027', '2027限报依据'], ['notes_2027', '2027对比备注'], ['source_url_2027', '2027简章链接']
   ];
   const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const lines = [cols.map(c => esc(c[1])).join(',')];
