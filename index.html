@@ -291,6 +291,20 @@
   .m-2027-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
   .m-2027-head .uni-sub { margin: 0; }
   .kv-section { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 2px; padding: 7px 10px; border-radius: 8px; background: #f0fdfa; border: 1px solid #99f6e4; color: #115e59; font-size: 12.5px; font-weight: 600; }
+  .clash-panel { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .clash-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 700; color: #9a3412; font-size: 14px; margin-bottom: 4px; }
+  .clash-head span { font-weight: 400; color: #64748b; font-size: 12px; }
+  .clash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 8px; margin-top: 8px; }
+  .clash-item { background: #fff; border: 1px solid #fdba74; border-radius: 10px; padding: 9px 11px; }
+  .clash-item.maybe { border-style: dashed; border-color: #fcd34d; background: #fffdf6; }
+  .clash-pair { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; color: #7c2d12; }
+  .clash-vs { color: #b91c1c; font-weight: 700; }
+  .clash-dates { margin-top: 4px; font-size: 11.5px; color: #64748b; line-height: 1.5; }
+  .badge-clash { background: #fee2e2; color: #b91c1c; }
+  .badge-maybe { background: #fef3c7; color: #92400e; }
+  .clash-line { color: #b45309 !important; }
+  .clash-none { color: #475569; font-size: 12.5px; }
+  @media (max-width: 768px) { .clash-panel { padding: 12px; } .clash-grid { grid-template-columns: 1fr; } }
   .uni-name {
     font-weight: 600;
     color: #0f172a;
@@ -605,6 +619,8 @@
     <div class="limit-step"><b>③ “未明确”不等于“不限报”</b>其余高校当前收录材料未见明确院校数量限制；专业志愿数不是院校限报数，考试撞期也会影响实际兼报。</div>
   </section>
 
+  <section class="clash-panel" id="clashPanel" aria-live="polite"></section>
+
   <section class="toolbar">
     <input type="text" id="searchInput" placeholder="搜索高校名称、城市、语种/专业、科目关键词...">
     <select id="batchFilter">
@@ -790,6 +806,7 @@ function renderKPIs(rows) {
   const chsiCount = rows.filter(r => r.signup_platform.includes('阳光高考')).length;
   const explicitLimitCount = rows.filter(r => r.application_limit_count_2026 != null).length;
   const publishedCount = rows.filter(r => has2027(r)).length;
+  const clashSureCount = computeClashes(DATA).filter(p => p.level === 'sure').length;
 
   document.getElementById('kpis').innerHTML = `
     <div class="kpi-card">
@@ -816,6 +833,11 @@ function renderKPIs(rows) {
       <div class="kpi-label">2027简章已发布</div>
       <div class="kpi-value" style="color:#047857">${publishedCount} <span style="font-size:13px;font-weight:400;color:#64748b">/ ${rows.length} 所</span></div>
       <div class="kpi-sub">${publishedCount ? rows.filter(r => has2027(r)).map(r => r.short_name || r.university).join('、') + ' · 卡片内绿色区块为2027数据' : '暂未命中，每日 09:00 自动巡检'}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">2027确定撞期组合</div>
+      <div class="kpi-value" style="color:#b91c1c">${clashSureCount} <span style="font-size:13px;font-weight:400;color:#64748b">对</span></div>
+      <div class="kpi-sub">${clashSureCount ? '详见上方“考试撞期提醒”' : '暂无确定撞期'}</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">2026明确院校限报高校</div>
@@ -859,6 +881,7 @@ function render2027Band(s) {
           </div>
           <div class="y2027-item"><b>报名</b>${s.signup_window_2027 || '以简章为准'}</div>
           <div class="y2027-item"><b>考核</b>${s.exam_date_2027 || '以简章为准'} ${exam2027Badge(s)}</div>
+          ${clashNamesText(s) ? `<div class="y2027-item y2027-item-wide clash-line">⚠️ 撞期：${clashNamesText(s)}</div>` : ''}
           <div class="y2027-item"><b>计划</b>${s.plan_2027 || '以简章为准'}</div>
           <div class="y2027-item"><b>院校限报</b>${limitText}</div>
           ${s.exam_location_2027 ? `<div class="y2027-item"><b>考试地点</b>${s.exam_location_2027}</div>` : ''}
@@ -880,6 +903,7 @@ function render2027Card(s) {
       <div class="m-rows">
         <div class="m-row"><span class="m-row-k">2027报名</span><span class="m-row-v">${s.signup_window_2027 || '以简章为准'}</span></div>
         <div class="m-row"><span class="m-row-k">2027考核</span><span class="m-row-v">${s.exam_date_2027 || '以简章为准'} ${exam2027Badge(s)}</span></div>
+        ${clashNamesText(s) ? `<div class="m-row"><span class="m-row-k">撞期提醒</span><span class="m-row-v clash-line">⚠️ ${clashNamesText(s)}</span></div>` : ''}
         <div class="m-row"><span class="m-row-k">2027计划</span><span class="m-row-v">${s.plan_2027 || '以简章为准'}</span></div>
         <div class="m-row"><span class="m-row-k">院校限报</span><span class="m-row-v">${limitText}</span></div>
         ${s.exam_location_2027 ? `<div class="m-row"><span class="m-row-k">考试地点</span><span class="m-row-v">${s.exam_location_2027}</span></div>` : ''}
@@ -891,8 +915,121 @@ function render2027Card(s) {
     </div>`;
 }
 
+const EXAM_YEAR_2027 = 2027;
+let CLASH_MAP = {};
+
+function clashDayOf(y, m, d) {
+  if (m < 1 || m > 12 || d < 1 || d > 31) return null;
+  const dt = new Date(y, m - 1, d);
+  if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+  return dt.getTime();
+}
+
+// 解析 2027 考核日期窗口：支持 2027-01-02、01-03、1月3日，以及仅“1月上旬/中旬”等区间
+function parseExamWindow2027(s) {
+  const v = String((s && s.exam_date_2027) || '');
+  if (!v) return null;
+  const days = [];
+  for (const m of v.matchAll(/(20\d{2})-(\d{2})-(\d{2})/g)) {
+    const t = clashDayOf(+m[1], +m[2], +m[3]);
+    if (t) days.push(t);
+  }
+  for (const m of v.matchAll(/(?:^|[^\d-])(\d{2})-(\d{2})(?![\d-])/g)) {
+    const t = clashDayOf(EXAM_YEAR_2027, +m[1], +m[2]);
+    if (t) days.push(t);
+  }
+  for (const m of v.matchAll(/(\d{1,2})月(\d{1,2})日/g)) {
+    const t = clashDayOf(EXAM_YEAR_2027, +m[1], +m[2]);
+    if (t) days.push(t);
+  }
+  if (days.length) {
+    return { start: Math.min(...days), end: Math.max(...days), tentative: false };
+  }
+  const mm = v.match(/(\d{1,2})月/);
+  if (!mm) return null;
+  const month = +mm[1];
+  const hasS = /上旬/.test(v), hasZ = /中旬/.test(v), hasX = /下旬/.test(v);
+  if (!hasS && !hasZ && !hasX) return null;
+  let startDay = 1, endDay = 10;
+  if (hasS || hasZ) { startDay = 1; endDay = hasZ ? 20 : 10; }
+  else { startDay = 21; endDay = new Date(EXAM_YEAR_2027, month, 0).getDate(); }
+  const start = clashDayOf(EXAM_YEAR_2027, month, startDay);
+  const end = clashDayOf(EXAM_YEAR_2027, month, endDay);
+  if (!start || !end) return null;
+  return { start, end, tentative: true };
+}
+
+function clashMD(ts) {
+  const d = new Date(ts);
+  return `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function clashRangeLabel(w) {
+  if (!w) return '日期待定';
+  const base = `${clashMD(w.start)} ~ ${clashMD(w.end)}`;
+  return w.tentative ? `约 ${base}` : base;
+}
+
+function computeClashes(rows) {
+  const items = rows.filter(has2027)
+    .map(s => ({ s, w: parseExamWindow2027(s) }))
+    .filter(x => x.w && x.w.start && x.w.end);
+  const out = [];
+  for (let i = 0; i < items.length; i++) {
+    for (let j = i + 1; j < items.length; j++) {
+      const a = items[i], b = items[j];
+      if (a.w.start <= b.w.end && b.w.start <= a.w.end) {
+        out.push({
+          a: a.s, b: b.s, aw: a.w, bw: b.w,
+          same: a.w.start === b.w.start && a.w.end === b.w.end,
+          level: (a.w.tentative || b.w.tentative) ? 'maybe' : 'sure'
+        });
+      }
+    }
+  }
+  out.sort((x, y) => (x.level === 'sure' ? 0 : 1) - (y.level === 'sure' ? 0 : 1) || x.aw.start - y.aw.start);
+  return out;
+}
+
+function renderClashPanel() {
+  const pairs = computeClashes(DATA);
+  CLASH_MAP = {};
+  for (const p of pairs) {
+    (CLASH_MAP[p.a.id] = CLASH_MAP[p.a.id] || []).push({ name: p.b.short_name || p.b.university, level: p.level, label: clashRangeLabel(p.bw) });
+    (CLASH_MAP[p.b.id] = CLASH_MAP[p.b.id] || []).push({ name: p.a.short_name || p.a.university, level: p.level, label: clashRangeLabel(p.aw) });
+  }
+  const el = document.getElementById('clashPanel');
+  if (!el) return;
+  if (!pairs.length) {
+    el.innerHTML = `<div class="clash-head">✅ 2027 考试撞期提醒 <span>已发布 2027 简章的高校暂未发现考核日期重叠</span></div>`;
+    return;
+  }
+  const sure = pairs.filter(p => p.level === 'sure');
+  const maybe = pairs.filter(p => p.level === 'maybe');
+  const card = p => `
+    <div class="clash-item ${p.level}">
+      <div class="clash-pair">
+        <strong>${p.a.university}</strong><span class="clash-vs">×</span><strong>${p.b.university}</strong>
+        <span class="badge ${p.level === 'sure' ? 'badge-clash' : 'badge-maybe'}">${p.level === 'sure' ? '确定撞期' : '可能撞期'}</span>
+      </div>
+      <div class="clash-dates">${clashRangeLabel(p.aw)} ↔ ${clashRangeLabel(p.bw)}${p.same ? ' · 时间完全重叠' : ''}</div>
+    </div>`;
+  el.innerHTML = `
+    <div class="clash-head">⚠️ 2027 考试撞期提醒
+      <span>确定 ${sure.length} 对 · 可能 ${maybe.length} 对；“可能”指仅公布“上旬/中旬”等区间，待具体日期出来再确认</span>
+    </div>
+    <div class="clash-grid">${sure.map(card).join('')}${maybe.map(card).join('')}</div>`;
+}
+
+function clashNamesText(s) {
+  const list = CLASH_MAP[s.id] || [];
+  if (!list.length) return '';
+  return list.map(x => `${x.name}（${x.label}${x.level === 'maybe' ? '，可能' : ''}）`).join('；');
+}
+
 function renderTable() {
   const rows = getFiltered();
+  renderClashPanel();
   renderKPIs(rows);
   document.getElementById('countInfo').textContent = `当前显示 ${rows.length} / ${DATA.length} 所高校`;
 
