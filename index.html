@@ -96,18 +96,6 @@
     line-height: 1.4;
   }
   .header-pill:hover { background: rgba(255,255,255,0.22); }
-  .header-pill-btn {
-    cursor: pointer;
-    appearance: none;
-    -webkit-appearance: none;
-  }
-  .sponsor-pill {
-    background: rgba(251, 191, 36, 0.18);
-    border-color: rgba(251, 191, 36, 0.45);
-    color: #fef3c7;
-    font-weight: 500;
-  }
-  .sponsor-pill:hover { background: rgba(251, 191, 36, 0.28); }
   .live-dot {
     width: 7px;
     height: 7px;
@@ -537,59 +525,6 @@
     color: var(--text);
     box-shadow: var(--shadow);
   }
-  .sponsor-footer-btn {
-    border: 1px solid #f59e0b;
-    background: #fffbeb;
-    color: #92400e;
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: var(--shadow);
-  }
-  .sponsor-footer-btn:hover { background: #fef3c7; }
-  .sponsor-modal {
-    max-width: 400px;
-    text-align: center;
-  }
-  .sponsor-desc {
-    margin: 0 0 14px;
-    font-size: 13.5px;
-    color: var(--muted);
-  }
-  .sponsor-qr-box {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 8px;
-    display: inline-block;
-    max-width: 100%;
-  }
-  .sponsor-qr-img {
-    width: min(260px, 68vw);
-    height: auto;
-    display: block;
-    margin: 0 auto;
-    border-radius: 10px;
-    -webkit-touch-callout: default;
-    user-select: auto;
-  }
-  .sponsor-qr-fallback {
-    display: none;
-    padding: 28px 18px;
-    font-size: 13px;
-    color: var(--muted);
-    background: #f8fafc;
-    border-radius: 10px;
-    border: 1px dashed var(--border);
-  }
-  .sponsor-tip {
-    margin-top: 12px;
-    font-size: 12.5px;
-    color: var(--accent);
-    font-weight: 500;
-  }
 </style>
 </head>
 <body>
@@ -603,7 +538,6 @@
       <a class="header-pill" href="https://gaokao.chsi.com.cn/zzbm/bssbm/" target="_blank" rel="noopener">阳光高考保送生报名平台 ↗</a>
       <a class="header-pill" href="https://gaokao.chsi.com.cn/zzbm/xxgk/" target="_blank" rel="noopener">阳光高考特殊类型信息公开 ↗</a>
       <span class="header-pill" id="presencePill" style="display:none;"><span class="live-dot"></span><span>当前在线 <strong id="onlineCount">-</strong> 人 · 累计访问 <span id="pvCount">-</span> 次</span></span>
-      <button type="button" class="header-pill header-pill-btn sponsor-pill" id="sponsorTopBtn">☕ 赞赏支持</button>
     </div>
   </header>
 
@@ -704,27 +638,8 @@
     <div>注：某外录取人数包含部分高校第一批录取的人数，及放弃后递补的人数总和。院校限报为 2026 官方材料核验基准，“未见明确限报”不代表不限报；2027 报考须以最新简章和报名系统为准。平台每日自动巡检 40 所高校官网与阳光高考平台 2027 年外语类保送生简章动态并同步更新。</div>
     <div class="footer-actions">
       <span class="footer-stats" id="footerStats" style="display:none;">当前在线 <strong id="footerOnlineCount">-</strong> 人 · 独立访客 <strong id="footerUvCount">-</strong> 人 · 累计浏览 <strong id="footerPvCount">-</strong> 次</span>
-      <button type="button" class="sponsor-footer-btn" id="sponsorBottomBtn">☕ 赞赏支持</button>
     </div>
   </footer>
-</div>
-
-<div class="modal-backdrop" id="sponsorBackdrop">
-  <div class="modal sponsor-modal" role="dialog" aria-modal="true" aria-labelledby="sponsorModalTitle">
-    <div class="modal-head">
-      <div>
-        <h2 id="sponsorModalTitle">☕ 赞赏支持</h2>
-        <div class="uni-sub">感谢支持 2027 外语保送招考数据持续巡检与整理</div>
-      </div>
-      <button type="button" class="close-btn" id="closeSponsorModal" aria-label="关闭弹窗">×</button>
-    </div>
-    <p class="sponsor-desc">如果这份台账对你或孩子备考有帮助，欢迎使用微信扫码支持作者持续维护与每日巡检。</p>
-    <div class="sponsor-qr-box">
-      <img class="sponsor-qr-img" id="sponsorQrImg" src="./wechat-sponsor.jpg" alt="微信赞赏二维码">
-      <div class="sponsor-qr-fallback" id="sponsorQrFallback">微信赞赏二维码图片加载失败，请稍后重试。</div>
-    </div>
-    <div class="sponsor-tip">📱 手机微信内可直接长按上方二维码识别赞赏</div>
-  </div>
 </div>
 
 <div class="modal-backdrop" id="modalBackdrop">
@@ -1210,44 +1125,11 @@ document.getElementById('modalBackdrop').onclick = e => {
   if (e.target.id === 'modalBackdrop') document.getElementById('modalBackdrop').classList.remove('open');
 };
 
-const sponsorBackdrop = document.getElementById('sponsorBackdrop');
-const sponsorQrImg = document.getElementById('sponsorQrImg');
-const sponsorQrFallback = document.getElementById('sponsorQrFallback');
-function showQrImage() {
-  sponsorQrImg.style.display = 'block';
-  sponsorQrFallback.style.display = 'none';
-}
-function showQrFallback() {
-  sponsorQrImg.style.display = 'none';
-  sponsorQrFallback.style.display = 'block';
-}
-function openSponsorModal() {
-  if (sponsorQrImg.complete && sponsorQrImg.naturalWidth > 0) {
-    showQrImage();
-  }
-  sponsorBackdrop.classList.add('open');
-}
-function closeSponsorModal() {
-  sponsorBackdrop.classList.remove('open');
-}
-document.getElementById('sponsorTopBtn').onclick = openSponsorModal;
-document.getElementById('sponsorBottomBtn').onclick = openSponsorModal;
-document.getElementById('closeSponsorModal').onclick = closeSponsorModal;
-sponsorBackdrop.onclick = e => {
-  if (e.target === sponsorBackdrop) closeSponsorModal();
-};
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     document.getElementById('modalBackdrop').classList.remove('open');
-    closeSponsorModal();
   }
 });
-sponsorQrImg.onerror = showQrFallback;
-sponsorQrImg.onload = showQrImage;
-if (sponsorQrImg.complete) {
-  if (sponsorQrImg.naturalWidth > 0) showQrImage();
-  else showQrFallback();
-}
 
 (function initPresence() {
   if (location.protocol === 'file:') return;
