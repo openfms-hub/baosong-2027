@@ -279,6 +279,7 @@
   .badge-limit { background: #fef2f2; color: #b91c1c; }
   .badge-unknown { background: #f1f5f9; color: #475569; }
   .badge-2027 { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+  .badge-tbd { background: #fff7ed; color: #b45309; border: 1px solid #fed7aa; }
   tr.row-2027 > td { background: #f0fdfa; border-bottom: 1px solid #99f6e4; border-left: 3px solid #10b981; padding-top: 9px; padding-bottom: 9px; }
   tr.row-2027:hover > td { background: #ecfdf5; }
   .y2027-band { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; font-size: 12.5px; color: #115e59; }
@@ -833,6 +834,19 @@ function has2027(s) {
   return !!(s && s.source_url_2027 && String(s.source_url_2027).trim());
 }
 
+// 2027 考核时间是否已精确到具体日期（仅给“上旬/中旬”类区间则标待公布）
+function isTentativeExam2027(s) {
+  const v = s && s.exam_date_2027 ? String(s.exam_date_2027) : '';
+  if (!v) return true;
+  return !/\d{4}-\d{2}-\d{2}|\d{2}-\d{2}|\d{1,2}月\d{1,2}日/.test(v);
+}
+
+function exam2027Badge(s) {
+  return isTentativeExam2027(s)
+    ? '<span class="badge badge-tbd">具体日期待公布</span>'
+    : '<span class="badge badge-2027">日期已明确</span>';
+}
+
 function render2027Band(s) {
   const limitText = s.application_limit_2027 || '未见明确院校数量限制（仍须以报名系统为准）';
   return `
@@ -844,7 +858,7 @@ function render2027Band(s) {
             <span class="y2027-band-note">${s.publish_date_2027 || ''} 发布 · 以下为 2027 数据，与上方 2026 基准分列</span>
           </div>
           <div class="y2027-item"><b>报名</b>${s.signup_window_2027 || '以简章为准'}</div>
-          <div class="y2027-item"><b>考核</b>${s.exam_date_2027 || '以简章为准'}</div>
+          <div class="y2027-item"><b>考核</b>${s.exam_date_2027 || '以简章为准'} ${exam2027Badge(s)}</div>
           <div class="y2027-item"><b>计划</b>${s.plan_2027 || '以简章为准'}</div>
           <div class="y2027-item"><b>院校限报</b>${limitText}</div>
           ${s.exam_location_2027 ? `<div class="y2027-item"><b>考试地点</b>${s.exam_location_2027}</div>` : ''}
@@ -865,7 +879,7 @@ function render2027Card(s) {
       </div>
       <div class="m-rows">
         <div class="m-row"><span class="m-row-k">2027报名</span><span class="m-row-v">${s.signup_window_2027 || '以简章为准'}</span></div>
-        <div class="m-row"><span class="m-row-k">2027考核</span><span class="m-row-v">${s.exam_date_2027 || '以简章为准'}</span></div>
+        <div class="m-row"><span class="m-row-k">2027考核</span><span class="m-row-v">${s.exam_date_2027 || '以简章为准'} ${exam2027Badge(s)}</span></div>
         <div class="m-row"><span class="m-row-k">2027计划</span><span class="m-row-v">${s.plan_2027 || '以简章为准'}</span></div>
         <div class="m-row"><span class="m-row-k">院校限报</span><span class="m-row-v">${limitText}</span></div>
         ${s.exam_location_2027 ? `<div class="m-row"><span class="m-row-k">考试地点</span><span class="m-row-v">${s.exam_location_2027}</span></div>` : ''}
@@ -1037,7 +1051,7 @@ function openModal(id) {
     ['2027报名时间', s.signup_window_2027 || '—'],
     ['2027院校限报', s.application_limit_2027 || '待2027简章确认'],
     ['2027限报依据与提示', s.application_limit_note_2027 || '2027简章发布后逐校更新；2026规则仅供规划参考。'],
-    ['2027考试/面试时间', s.exam_date_2027 || '—'],
+    ['2027考试/面试时间', (s.exam_date_2027 || '—') + ' ' + exam2027Badge(s)],
     ['2027考试地址', s.exam_location_2027 || '—'],
     ['2027简章链接', s.source_url_2027 ? `<a href="${s.source_url_2027}" target="_blank" rel="noopener">${s.source_url_2027}</a>` : '—'],
     ['2027对比备注', s.notes_2027 || '—'],
