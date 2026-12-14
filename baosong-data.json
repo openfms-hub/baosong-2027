@@ -6,7 +6,7 @@
     "unified_platform": "https://gaokao.chsi.com.cn/zzbm/bssbm/",
     "total_schools": 40,
     "generated_at": "2026-12-01",
-    "last_check": "2026-12-13",
+    "last_check": "2026-12-14",
     "published_2027": [
       {
         "id": 1,
@@ -24,6 +24,11 @@
         "publish_date": "2026-12-11"
       },
       {
+        "id": 7,
+        "university": "中国人民大学",
+        "publish_date": "2026-12-14"
+      },
+      {
         "id": 12,
         "university": "北京外国语大学",
         "publish_date": "2026-12-11"
@@ -34,7 +39,7 @@
         "publish_date": "2026-12-11"
       }
     ],
-    "synced_at": "2026-12-13"
+    "synced_at": "2026-12-14"
   },
   "schools": [
     {
@@ -310,19 +315,19 @@
       "source_title": "中国人民大学2026年外语类保送生招生简章（保送生专栏置顶）",
       "source_url": "https://rdzs.ruc.edu.cn/zsw/customNewsList.html?id=b0dacaa0a1fa4ec6a9fc93d901ee7ed9",
       "column_url": "https://rdzs.ruc.edu.cn/zsw/customNewsList.html?id=b0dacaa0a1fa4ec6a9fc93d901ee7ed9",
-      "chsi_url": "",
-      "status_2027": "待发布（监控中）",
-      "publish_date_2027": "",
-      "signup_window_2027": "",
-      "application_limit_2027": "",
+      "chsi_url": "https://gaokao.chsi.com.cn/zzbm/xxgk/detailXx.action?xxId=d8ldl90vpkiv2swa",
+      "status_2027": "已发布（2026-12-14）",
+      "publish_date_2027": "2026-12-14",
+      "signup_window_2027": "即日起至 2026-12-22 11:00（阳光高考特殊类型招生报名平台）；报名结束后两日内可查初审结果",
+      "application_limit_2027": "未见明确院校数量限制",
       "application_limit_count_2027": null,
-      "application_limit_note_2027": "",
-      "exam_date_2027": "",
-      "plan_2027": "",
-      "source_url_2027": "",
-      "notes_2027": "",
+      "application_limit_note_2027": "2027简章未写明可报考院校数量上限；仅说明各组别可同时兼报、Ⅰ组内专业志愿数量不限（属校内专业志愿，不是院校限报数）。未见明确数量不等于不限报，仍须服从阳光高考报名系统及其他高校考试时间约束。",
+      "exam_date_2027": "2027-01-05 左右笔试；2027-01-12 左右面试（具体以报名系统准考证及测试指南为准）",
+      "plan_2027": "不超过60人。Ⅰ组：日语11、俄语8、德语8、法语6、西班牙语11，以及日语/俄语/德语/法语/西语（涉外法治创新人才班）各1、俄语/法语（全球治理创新人才班）各1；Ⅱ组：德语（涉外法治创新人才班）3；Ⅲ组：法语（涉外法治创新人才班）2；Ⅳ组：俄语（全球治理创新人才班）2；Ⅴ组：法语（全球治理创新人才班）2。各组别可同时兼报，Ⅰ组内专业志愿数量不限；Ⅱ—Ⅴ组未录满时计划可调整至Ⅰ组对应创新人才班。",
+      "source_url_2027": "https://rdzs.ruc.edu.cn/f/newsCenter/article/15b8e6875a424d25b37eeb0e76ff60eb",
+      "notes_2027": "相较2026年：①发布提前（2026-12-14 发布，2026年简章为 2025-12-29），报名截止提前至 2026-12-22 11:00（2026年为 2026-01-07 11:00）；②笔试与面试分开约一周（2027-01-05 左右笔试、2027-01-12 左右面试），2026年为 2026-01-15 至 01-16 连续进行；③专业组由3个扩为5个，新增Ⅳ组俄语（全球治理创新人才班）、Ⅴ组法语（全球治理创新人才班），Ⅱ/Ⅲ组仍为德语/法语涉外法治创新人才班；④明确Ⅰ组内可填报专业志愿数量不限、各组别可同时兼报；⑤招生计划仍为不超过60人，笔试300分+面试700分的计分方式不变，入校后仍不得转专业。（阳光高考信息公开平台 2027 保送生栏 2026-12-14 同步发布，已核对官网原文）",
       "exam_location_2026": "中国人民大学校内（中关村校区：北京市海淀区中关村大街59号，具体见准考证）",
-      "exam_location_2027": ""
+      "exam_location_2027": "中国人民大学校内（北京市海淀区中关村大街59号，具体考场以报名系统准考证和测试指南为准）"
     },
     {
       "id": 8,
