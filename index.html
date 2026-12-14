@@ -779,8 +779,12 @@ function isTentativeExam2027(s) {
 }
 
 function exam2027Badge(s) {
-  return isTentativeExam2027(s)
-    ? '<span class="badge badge-tbd">具体日期待公布</span>'
+  const v = String((s && s.exam_date_2027) || '');
+  if (!/\d{4}-\d{2}-\d{2}|\d{2}-\d{2}|\d{1,2}月\d{1,2}日/.test(v)) {
+    return '<span class="badge badge-tbd">具体日期待公布</span>';
+  }
+  return /预计|暂定/.test(v)
+    ? '<span class="badge badge-maybe">预计日期</span>'
     : '<span class="badge badge-2027">日期已明确</span>';
 }
 
@@ -858,7 +862,11 @@ function parseExamWindow2027(s) {
     if (t) days.push(t);
   }
   if (days.length) {
-    return { start: Math.min(...days), end: Math.max(...days), tentative: false };
+    return {
+      start: Math.min(...days),
+      end: Math.max(...days),
+      tentative: /预计|暂定/.test(v)
+    };
   }
   const mm = v.match(/(\d{1,2})月/);
   if (!mm) return null;
@@ -931,7 +939,7 @@ function renderClashPanel() {
     </div>`;
   el.innerHTML = `
     <div class="clash-head">⚠️ 2027 考试撞期提醒
-      <span>确定 ${sure.length} 对 · 可能 ${maybe.length} 对；“可能”指仅公布“上旬/中旬”等区间，待具体日期出来再确认</span>
+      <span>确定 ${sure.length} 对 · 可能 ${maybe.length} 对；“可能”指仅公布“上旬/中旬”区间或标注“预计/暂定”，待确认后转为确定</span>
     </div>
     <div class="clash-grid">${sure.map(card).join('')}${maybe.map(card).join('')}</div>`;
 }
