@@ -6,7 +6,7 @@
     "unified_platform": "https://gaokao.chsi.com.cn/zzbm/bssbm/",
     "total_schools": 40,
     "generated_at": "2026-12-01",
-    "last_check": "2026-12-14",
+    "last_check": "2026-12-15",
     "published_2027": [
       {
         "id": 1,
@@ -42,6 +42,11 @@
         "id": 13,
         "university": "上海外国语大学",
         "publish_date": "2026-12-11"
+      },
+      {
+        "id": 17,
+        "university": "上海财经大学",
+        "publish_date": "2026-12-15"
       }
     ],
     "synced_at": "2026-12-15"
@@ -731,18 +736,18 @@
       "source_url": "https://zs.sufe.edu.cn/e3/51/c11749a254801/page.htm",
       "column_url": "https://zs.shufe.edu.cn",
       "chsi_url": "",
-      "status_2027": "待发布（监控中）",
-      "publish_date_2027": "",
-      "signup_window_2027": "",
-      "application_limit_2027": "",
+      "status_2027": "已发布（2026-12-15）",
+      "publish_date_2027": "2026-12-15",
+      "signup_window_2027": "2026-12-16 10:00 至 2026-12-24 10:00（阳光高考特殊类型招生报名平台，无需寄送纸质材料）",
+      "application_limit_2027": "未见明确院校数量限制",
       "application_limit_count_2027": null,
-      "application_limit_note_2027": "",
-      "exam_date_2027": "",
-      "plan_2027": "",
-      "source_url_2027": "",
-      "notes_2027": "",
+      "application_limit_note_2027": "2027简章未写明可报高校数量上限；仅规定专业为日语（经贸日语）。未见明确数量不等于不限报，仍须服从阳光高考报名系统及其他高校考试时间约束。",
+      "exam_date_2027": "笔试 2027-01-04；面试 2027-01-05",
+      "plan_2027": "35名（日语（经贸日语））",
+      "source_url_2027": "https://zs.shufe.edu.cn/33/ca/c3336a275402/page.htm",
+      "notes_2027": "较2026年：发布提前约14天（2025-12-29→2026-12-15），报名提前约19天（2026-01-04~01-10→2026-12-16~12-24 10:00）；招生计划由40名缩减至35名，专业仍为日语（经贸日语）；笔试由2026-01-16提前至2027-01-04、面试由01-17提前至01-05；测试地点仍为国定路校区，考核仍为英语笔试+面试各占50%、笔试通过后进面试；2027明确12-30 10:00后可查初审结果并下载准考证、无需寄送纸质材料。",
       "exam_location_2026": "上海财经大学国定路校区（上海市杨浦区国定路777号）",
-      "exam_location_2027": ""
+      "exam_location_2027": "上海财经大学国定路校区（上海市杨浦区国定路777号，具体时间教室以准考证为准）"
     },
     {
       "id": 18,
