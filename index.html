@@ -1150,10 +1150,10 @@ function card2027(s) {
       <div class="uc-2027 is-pending">
         <div class="uc-section-title"><span class="badge badge-wait">2027 待发布</span><span class="uc-pub">每日 08–22 时每小时监控</span></div>
         <div class="uc-pending-note">2027 简章尚未发布，下方 2026 信息暂作参考；发布后会自动出现在这里。</div>
+        <div class="m-actions uc-actions"><button class="detail-btn" onclick="openModal(${s.id})">全部详情</button></div>
       </div>`;
   }
   const limitTxt = s.application_limit_2027 || '未见明确院校数量限制（以报名系统为准）';
-  const clash = clashNamesText(s);
   return `
     <div class="uc-2027">
       <div class="uc-section-title">
@@ -1166,8 +1166,6 @@ function card2027(s) {
         <div class="uc-k">考试地点</div><div class="uc-v">${s.exam_location_2027 || '以准考证为准'}</div>
         <div class="uc-k">招生计划</div><div class="uc-v">${s.plan_2027 || '以简章为准'}</div>
         <div class="uc-k">院校限报</div><div class="uc-v">${limitTxt}</div>
-        ${clash ? `<div class="uc-k">撞期提醒</div><div class="uc-v clash-line">⚠️ ${clash}</div>` : ''}
-        ${s.notes_2027 ? `<div class="uc-k">较2026变化</div><div class="uc-v uc-note">${s.notes_2027}</div>` : ''}
       </div>
       <div class="m-actions uc-actions">
         <a class="m-link-pill is-2027" href="${s.source_url_2027}" target="_blank" rel="noopener">2027简章原文↗</a>
@@ -1179,34 +1177,12 @@ function card2027(s) {
 function card2026(s) {
   return `
     <div class="uc-2026">
-      <div class="uc-section-title muted">2026 参考数据 <span class="uc-pub">2026 届录取去向与考试信息</span></div>
-      <div class="uc-metrics">
+      <div class="uc-section-title muted">2026 参考数据</div>
+      <div class="uc-metrics" style="margin-bottom:0">
         <div><div class="m-metric-label">2026 报名</div><div class="m-metric-val">${s.sw_applied ?? '—'}</div></div>
         <div><div class="m-metric-label">2026 录取</div><div class="m-metric-val">${s.sw_admitted ?? '—'}</div></div>
         <div><div class="m-metric-label">录取占比</div><div class="m-metric-val">${s.sw_rate}</div></div>
         <div><div class="m-metric-label">最低排名</div><div class="m-metric-val">${s.sw_min_rank ?? '—'}</div></div>
-      </div>
-      <div class="uc-kv">
-        <div class="uc-k">报名时间</div><div class="uc-v">${s.signup_window_2026}（${s.signup_platform}）</div>
-        <div class="uc-k">考核形式</div><div class="uc-v"><span class="badge badge-exam">${s.exam_format}</span> ${s.exam_date_2026}</div>
-        <div class="uc-k">考试地址</div><div class="uc-v">${s.exam_location_2026 || '—'}</div>
-      </div>
-      <details class="uc-more">
-        <summary>展开 2026 计划、专业、规则与来源</summary>
-        <div class="uc-kv">
-          <div class="uc-k">招生计划</div><div class="uc-v">${s.plan_2026}</div>
-          <div class="uc-k">专业特色</div><div class="uc-v">${s.majors_2026}</div>
-          <div class="uc-k">考核科目</div><div class="uc-v">${s.exam_subjects}</div>
-          <div class="uc-k">计分录取</div><div class="uc-v">${s.scoring_rule}</div>
-          <div class="uc-k">转专业</div><div class="uc-v">${s.major_transfer_rule}</div>
-          <div class="uc-k">院校限报</div><div class="uc-v">${s.application_limit_count_2026 != null ? `<span class="badge badge-limit">2026最多 ${s.application_limit_count_2026} 所（含本校）</span>` : `<span class="badge badge-unknown">2026未见明确限报</span> ≠ 不限报`}${s.application_limit_2026 ? ' · ' + s.application_limit_2026 : ''}</div>
-        </div>
-      </details>
-      <div class="m-actions">
-        <a class="m-link-pill" href="${s.source_url}" target="_blank" rel="noopener">2026简章↗</a>
-        ${s.column_url ? `<a class="m-link-pill" href="${s.column_url}" target="_blank" rel="noopener">专栏↗</a>` : ''}
-        ${s.chsi_url ? `<a class="m-link-pill" href="${s.chsi_url}" target="_blank" rel="noopener">阳光高考↗</a>` : ''}
-        <button class="detail-btn" onclick="openModal(${s.id})">详情</button>
       </div>
     </div>`;
 }
