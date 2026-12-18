@@ -551,6 +551,9 @@
   .uc-more .uc-kv { margin-top: 6px; }
   .uc-pending-note { font-size: 12.5px; color: #64748b; }
   @media (max-width: 900px) { .cards-grid { grid-template-columns: 1fr; } }
+  .cal-axis { font-size: 11.5px; color: #64748b; margin: 2px 0 6px; }
+  .cal-excluded { margin-top: 8px; font-size: 11.5px; color: #64748b; line-height: 1.6; }
+  .cal-excluded b { color: #475569; font-weight: 600; }
   .cal-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: #64748b; margin: 4px 0 8px; }
   .cal-legend span { display: inline-flex; align-items: center; gap: 4px; }
   .cal-dot { display: inline-block; width: 12px; height: 12px; border-radius: 4px; }
@@ -1001,12 +1004,17 @@ function renderClashPanel() {
   const el = document.getElementById('clashPanel');
   if (!el) return;
 
-  const pubs = DATA.filter(has2027);
+  const allPubs = DATA.filter(has2027);
+  // 只把「已给出明确笔试/面试日期」的高校放进日历；仅给区间（1月上旬/月初）或未分笔面的暂不列入
+  const colInfo = allPubs.map(s => ({ s, events: parseExamEvents2027(s) }));
+  const eligible = colInfo.filter(x => x.events.some(e => (e.type === '笔' || e.type === '面') && !e.tentative));
+  const excluded = colInfo.filter(x => !eligible.includes(x));
+
   const cellEvents = {};
   let minDay = null, maxDay = null;
-  for (const s of pubs) {
+  for (const { s, events } of eligible) {
     cellEvents[s.id] = {};
-    for (const ev of parseExamEvents2027(s)) {
+    for (const ev of events) {
       if (minDay === null || ev.start < minDay) minDay = ev.start;
       if (maxDay === null || ev.end > maxDay) maxDay = ev.end;
       for (let t = ev.start; t <= ev.end; t = addDays(t, 1)) {
@@ -1016,19 +1024,19 @@ function renderClashPanel() {
   }
 
   if (minDay === null) {
-    el.innerHTML = `<div class="clash-head">2027 考试日历 <span>已发布简章的高校暂未公布明确考核日期</span></div>`;
+    el.innerHTML = `<div class="clash-head">2027 考试日历 <span>已发布简章的高校暂未公布明确笔试/面试日期</span></div>`;
     return;
   }
 
   // 横轴：按各校最早考试日排序
-  const firstDayOf = s => {
-    const ds = parseExamEvents2027(s).map(e => e.start).sort((x, y) => x - y);
+  const firstDayOf = x => {
+    const ds = x.events.map(e => e.start).sort((a, b) => a - b);
     return ds.length ? ds[0] : Infinity;
   };
-  const cols = pubs.slice().sort((a, b) => {
-    const ea = firstDayOf(a), eb = firstDayOf(b);
-    return ea !== eb ? ea - eb : a.id - b.id;
-  });
+  const cols = eligible.slice().sort((x, y) => {
+    const ea = firstDayOf(x), eb = firstDayOf(y);
+    return ea !== eb ? ea - eb : x.s.id - y.s.id;
+  }).map(x => x.s);
 
   const year = new Date(minDay).getFullYear();
   let start = clashDayOf(year, 1, 1);
@@ -1057,10 +1065,14 @@ function renderClashPanel() {
   }
 
   const headCells = cols.map(s => `<th title="${s.university}">${s.short_name || s.university}</th>`).join('');
+  const excludedHtml = excluded.length
+    ? `<div class="cal-excluded"><b>未列入日历：</b>${excluded.map(x => `${x.s.short_name || x.s.university}（${String(x.s.exam_date_2027 || '').replace(/（[^）]*）/g, '').trim().slice(0, 46)}）`).join('；')} —— 日期未最终确认或未分笔/面试，详见上方卡片。</div>`
+    : '';
   el.innerHTML = `
-    <div class="clash-head">2027 考试日历（纵轴日期 × 横轴高校）
-      <span>确定撞期 ${pairs.filter(p => p.level === 'sure').length} 对 · 可能 ${pairs.filter(p => p.level === 'maybe').length} 对 · 红底行 = 当天 ≥2 所确定考试 · 黄底 = 仅待定日期重叠</span>
+    <div class="clash-head">2027 考试日历
+      <span>确定撞期 ${pairs.filter(p => p.level === 'sure').length} 对 · 可能 ${pairs.filter(p => p.level === 'maybe').length} 对 · 红底行 = 当天 ≥2 所确定考试</span>
     </div>
+    <div class="cal-axis">纵轴：日期　｜　横轴：高校1、高校2、……、高校N（只列已明确笔试/面试日期的高校，现有 ${cols.length} 所）</div>
     <div class="cal-legend">
       <span><i class="cal-dot ev-bi"></i>笔 = 笔试</span>
       <span><i class="cal-dot ev-mian"></i>面 = 面试</span>
@@ -1072,7 +1084,7 @@ function renderClashPanel() {
         <thead><tr><th class="cal-date cal-date-col">日期</th>${headCells}</tr></thead>
         <tbody>${rowsHtml.join('')}</tbody>
       </table>
-    </div>`;
+    </div>${excludedHtml}`;
 }
 
 function clashNamesText(s) {
