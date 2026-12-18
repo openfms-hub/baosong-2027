@@ -593,6 +593,9 @@
   .cal-sheet td.cal-s6 { background: #f9cb9c; }
   .cal-sheet td.cal-s7 { background: #b7e1cd; }
   @media (max-width: 768px) { .cal-sheet { min-width: 680px; } }
+  .cal-refresh { border: 1px solid #f59e0b; background: #fff; color: #92400e; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .cal-refresh:hover { background: #fef3c7; }
+  .cal-refresh:disabled { opacity: .6; cursor: default; }
 </style>
 </head>
 <body>
@@ -1010,6 +1013,34 @@ function addDays(ts, n) {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
 }
 
+let calRefreshBusy = false;
+function refreshExamData() {
+  if (calRefreshBusy) return;
+  calRefreshBusy = true;
+  const btn = document.querySelector('.cal-refresh');
+  if (btn) { btn.disabled = true; btn.textContent = '刷新中…'; }
+  const restore = (txt) => {
+    calRefreshBusy = false;
+    const b = document.querySelector('.cal-refresh');
+    if (b) { b.disabled = false; b.textContent = txt || '↻ 刷新'; }
+  };
+  fetch('./baosong-data.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(j => {
+      const list = Array.isArray(j) ? j : (j && j.schools) || [];
+      if (!list.length) throw new Error('empty');
+      DATA.length = 0;
+      list.forEach(x => DATA.push(x));
+      renderTable();
+      restore('已刷新 ✓');
+      setTimeout(() => restore('↻ 刷新'), 1800);
+    })
+    .catch(() => {
+      calRefreshBusy = false;
+      location.reload();
+    });
+}
+
 function renderClashPanel() {
   const pairs = computeClashes(DATA);
   CLASH_MAP = {};
@@ -1090,17 +1121,15 @@ function renderClashPanel() {
   }
 
   const headCells = cols.map((s, i) => `<th title="高校${i + 1}：${s.university}">高校${i + 1}</th>`).join('');
-  const mapLine = cols.map((s, i) => `高校${i + 1} = ${s.short_name || s.university}`).join('　');
   const excludedHtml = excluded.length
     ? `<div class="cal-excluded"><b>未列入日历：</b>${excluded.map(x => `${x.s.short_name || x.s.university}（${String(x.s.exam_date_2027 || '').replace(/（[^）]*）/g, '').trim().slice(0, 46)}）`).join('；')} —— 日期未最终确认或未分笔/面试，详见上方卡片。</div>`
     : '';
 
   el.innerHTML = `
     <div class="clash-head">2027 考试日历
+      <button type="button" class="cal-refresh" onclick="refreshExamData()" title="重新获取最新各高校考试时间安排">↻ 刷新</button>
       <span>确定撞期 ${pairs.filter(p => p.level === 'sure').length} 对 · 可能 ${pairs.filter(p => p.level === 'maybe').length} 对</span>
     </div>
-    <div class="cal-axis">纵轴：日期　｜　横轴：高校1、高校2、……、高校N（只列已明确笔试/面试日期的高校，现有 ${cols.length} 所）</div>
-    <div class="cal-map">编号对照：${mapLine}</div>
     <div class="cal-scroll">
       <table class="cal-sheet">
         <thead><tr><th class="cal-date cal-date-col">时间</th>${headCells}</tr></thead>
