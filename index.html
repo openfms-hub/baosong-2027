@@ -1016,7 +1016,7 @@ function renderClashPanel() {
   }
 
   if (minDay === null) {
-    el.innerHTML = `<div class="clash-head">📅 2027 考试日历 <span>已发布简章的高校暂未公布明确考核日期</span></div>`;
+    el.innerHTML = `<div class="clash-head">2027 考试日历 <span>已发布简章的高校暂未公布明确考核日期</span></div>`;
     return;
   }
 
@@ -1058,7 +1058,7 @@ function renderClashPanel() {
 
   const headCells = cols.map(s => `<th title="${s.university}">${s.short_name || s.university}</th>`).join('');
   el.innerHTML = `
-    <div class="clash-head">📅 2027 考试日历（纵轴日期 × 横轴高校）
+    <div class="clash-head">2027 考试日历（纵轴日期 × 横轴高校）
       <span>确定撞期 ${pairs.filter(p => p.level === 'sure').length} 对 · 可能 ${pairs.filter(p => p.level === 'maybe').length} 对 · 红底行 = 当天 ≥2 所确定考试 · 黄底 = 仅待定日期重叠</span>
     </div>
     <div class="cal-legend">
