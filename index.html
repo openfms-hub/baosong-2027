@@ -552,6 +552,7 @@
   .uc-pending-note { font-size: 12.5px; color: #64748b; }
   @media (max-width: 900px) { .cards-grid { grid-template-columns: 1fr; } }
   .cal-axis { font-size: 11.5px; color: #64748b; margin: 2px 0 6px; }
+  .cal-map { font-size: 11.5px; color: #64748b; margin: 0 0 6px; }
   .cal-excluded { margin-top: 8px; font-size: 11.5px; color: #64748b; line-height: 1.6; }
   .cal-excluded b { color: #475569; font-weight: 600; }
   .cal-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: #64748b; margin: 4px 0 8px; }
@@ -1064,7 +1065,7 @@ function renderClashPanel() {
       <th class="cal-date">${md}<small>周${weekdays[d.getDay()]}</small></th>${cells}</tr>`);
   }
 
-  const headCells = cols.map(s => `<th title="${s.university}">${s.short_name || s.university}</th>`).join('');
+  const headCells = cols.map((s, i) => `<th title="高校${i + 1}：${s.university}">高校${i + 1}</th>`).join('');
   const excludedHtml = excluded.length
     ? `<div class="cal-excluded"><b>未列入日历：</b>${excluded.map(x => `${x.s.short_name || x.s.university}（${String(x.s.exam_date_2027 || '').replace(/（[^）]*）/g, '').trim().slice(0, 46)}）`).join('；')} —— 日期未最终确认或未分笔/面试，详见上方卡片。</div>`
     : '';
@@ -1073,6 +1074,7 @@ function renderClashPanel() {
       <span>确定撞期 ${pairs.filter(p => p.level === 'sure').length} 对 · 可能 ${pairs.filter(p => p.level === 'maybe').length} 对 · 红底行 = 当天 ≥2 所确定考试</span>
     </div>
     <div class="cal-axis">纵轴：日期　｜　横轴：高校1、高校2、……、高校N（只列已明确笔试/面试日期的高校，现有 ${cols.length} 所）</div>
+    <div class="cal-map">编号对照：${cols.map((s, i) => `高校${i + 1} = ${s.short_name || s.university}`).join('　')}</div>
     <div class="cal-legend">
       <span><i class="cal-dot ev-bi"></i>笔 = 笔试</span>
       <span><i class="cal-dot ev-mian"></i>面 = 面试</span>
