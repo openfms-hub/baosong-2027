@@ -551,6 +551,29 @@
   .uc-more .uc-kv { margin-top: 6px; }
   .uc-pending-note { font-size: 12.5px; color: #64748b; }
   @media (max-width: 900px) { .cards-grid { grid-template-columns: 1fr; } }
+  .cal-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: #64748b; margin: 4px 0 8px; }
+  .cal-legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .cal-dot { display: inline-block; width: 12px; height: 12px; border-radius: 4px; }
+  .cal-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #fde68a; border-radius: 10px; background: #fff; }
+  .cal-table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 760px; font-size: 12px; }
+  .cal-table th, .cal-table td { border-right: 1px solid #fef3c7; border-bottom: 1px solid #fef3c7; padding: 5px 6px; text-align: center; vertical-align: middle; }
+  .cal-table tr th:last-child, .cal-table tr td:last-child { border-right: 0; }
+  .cal-table tbody tr:last-child th, .cal-table tbody tr:last-child td { border-bottom: 0; }
+  .cal-table thead th { background: #fffbeb; color: #92400e; font-weight: 600; white-space: nowrap; position: sticky; top: 0; z-index: 2; }
+  .cal-table thead th.cal-date-col { z-index: 3; }
+  .cal-table th.cal-date { background: #fef3c7; color: #92400e; font-weight: 600; white-space: nowrap; position: sticky; left: 0; z-index: 1; min-width: 64px; }
+  .cal-table th.cal-date small { display: block; font-weight: 400; font-size: 10px; color: #b45309; }
+  .cal-table tr.is-clash td, .cal-table tr.is-clash th.cal-date { background: #fff1f2; }
+  .cal-table tr.is-maybe td, .cal-table tr.is-maybe th.cal-date { background: #fffbeb; }
+  .cal-ev { display: inline-block; padding: 1px 5px; margin: 1px; border-radius: 5px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+  .cal-ev.ev-bi, .cal-dot.ev-bi { background: #dbeafe; color: #1d4ed8; }
+  .cal-ev.ev-mian, .cal-dot.ev-mian { background: #ffedd5; color: #c2410c; }
+  .cal-ev.ev-kao, .cal-dot.ev-kao { background: #ccfbf1; color: #0f766e; }
+  .cal-ev.ev-dai, .cal-dot.ev-dai { background: #f1f5f9; color: #64748b; border: 1px dashed #cbd5e1; }
+  .cal-ev.is-tbd { opacity: .85; border: 1px dashed #cbd5e1; }
+  .cal-dot { border: 0; }
+  .cal-dot.ev-dai { border: 1px dashed #94a3b8; }
+  @media (max-width: 768px) { .cal-table { min-width: 720px; } }
 </style>
 </head>
 <body>
@@ -880,11 +903,11 @@ function parseExamWindow2027(s) {
   const mm = v.match(/(\d{1,2})月/);
   if (!mm) return null;
   const month = +mm[1];
-  const hasS = /上旬/.test(v), hasZ = /中旬/.test(v), hasX = /下旬/.test(v);
-  if (!hasS && !hasZ && !hasX) return null;
-  let startDay = 1, endDay = 10;
+  const hasS = /上旬/.test(v), hasZ = /中旬/.test(v), hasX = /下旬/.test(v), hasC = /初/.test(v);
+  if (!hasS && !hasZ && !hasX && !hasC) return null;
+  let startDay = 1, endDay = 5;
   if (hasS || hasZ) { startDay = 1; endDay = hasZ ? 20 : 10; }
-  else { startDay = 21; endDay = new Date(EXAM_YEAR_2027, month, 0).getDate(); }
+  else if (hasX) { startDay = 21; endDay = new Date(EXAM_YEAR_2027, month, 0).getDate(); }
   const start = clashDayOf(EXAM_YEAR_2027, month, startDay);
   const end = clashDayOf(EXAM_YEAR_2027, month, endDay);
   if (!start || !end) return null;
@@ -923,6 +946,51 @@ function computeClashes(rows) {
   return out;
 }
 
+function examTypeClass(t) {
+  return t === '笔' ? 'ev-bi' : t === '面' ? 'ev-mian' : t === '考' ? 'ev-kao' : 'ev-dai';
+}
+
+function extractDaysFromText(txt) {
+  const days = [];
+  const push = (y, m, d) => { const t = clashDayOf(y, m, d); if (t) days.push(t); };
+  for (const m of txt.matchAll(/(20\d{2})-(\d{2})-(\d{2})/g)) push(+m[1], +m[2], +m[3]);
+  for (const m of txt.matchAll(/(?:^|[^\d-])(\d{2})-(\d{2})(?![\d-])/g)) push(EXAM_YEAR_2027, +m[1], +m[2]);
+  for (const m of txt.matchAll(/(\d{1,2})月(\d{1,2})日/g)) push(EXAM_YEAR_2027, +m[1], +m[2]);
+  return [...new Set(days)].sort((a, b) => a - b);
+}
+
+// 把某校 2027 考核文本拆成按天事件：{ type: 笔/面/考/待, start, end, tentative }
+function parseExamEvents2027(s) {
+  const v = String((s && s.exam_date_2027) || '');
+  if (!v) return [];
+  const parts = v.split(/[；;]/).map(x => x.trim()).filter(Boolean);
+  const events = [];
+  let currentType = '考';
+  for (const part of parts) {
+    const typed = /笔试/.test(part) ? '笔' : /面试/.test(part) ? '面' : (/口试/.test(part) ? '口' : null);
+    if (typed) currentType = typed;
+    const days = extractDaysFromText(part);
+    if (!days.length) continue;
+    events.push({
+      type: typed || currentType,
+      start: days[0],
+      end: days[days.length - 1],
+      tentative: /预计|暂定/.test(part)
+    });
+  }
+  if (!events.length) {
+    const w = parseExamWindow2027(s);
+    if (w) events.push({ type: '待', start: w.start, end: w.end, tentative: true });
+  }
+  return events;
+}
+
+function addDays(ts, n) {
+  const d = new Date(ts);
+  d.setDate(d.getDate() + n);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+}
+
 function renderClashPanel() {
   const pairs = computeClashes(DATA);
   CLASH_MAP = {};
@@ -932,25 +1000,79 @@ function renderClashPanel() {
   }
   const el = document.getElementById('clashPanel');
   if (!el) return;
-  if (!pairs.length) {
-    el.innerHTML = `<div class="clash-head">✅ 2027 考试撞期提醒 <span>已发布 2027 简章的高校暂未发现考核日期重叠</span></div>`;
+
+  const pubs = DATA.filter(has2027);
+  const cellEvents = {};
+  let minDay = null, maxDay = null;
+  for (const s of pubs) {
+    cellEvents[s.id] = {};
+    for (const ev of parseExamEvents2027(s)) {
+      if (minDay === null || ev.start < minDay) minDay = ev.start;
+      if (maxDay === null || ev.end > maxDay) maxDay = ev.end;
+      for (let t = ev.start; t <= ev.end; t = addDays(t, 1)) {
+        (cellEvents[s.id][t] = cellEvents[s.id][t] || []).push(ev);
+      }
+    }
+  }
+
+  if (minDay === null) {
+    el.innerHTML = `<div class="clash-head">📅 2027 考试日历 <span>已发布简章的高校暂未公布明确考核日期</span></div>`;
     return;
   }
-  const sure = pairs.filter(p => p.level === 'sure');
-  const maybe = pairs.filter(p => p.level === 'maybe');
-  const card = p => `
-    <div class="clash-item ${p.level}">
-      <div class="clash-pair">
-        <strong>${p.a.university}</strong><span class="clash-vs">×</span><strong>${p.b.university}</strong>
-        <span class="badge ${p.level === 'sure' ? 'badge-clash' : 'badge-maybe'}">${p.level === 'sure' ? '确定撞期' : '可能撞期'}</span>
-      </div>
-      <div class="clash-dates">${clashRangeLabel(p.aw)} ↔ ${clashRangeLabel(p.bw)}${p.same ? ' · 时间完全重叠' : ''}</div>
-    </div>`;
+
+  // 横轴：按各校最早考试日排序
+  const firstDayOf = s => {
+    const ds = parseExamEvents2027(s).map(e => e.start).sort((x, y) => x - y);
+    return ds.length ? ds[0] : Infinity;
+  };
+  const cols = pubs.slice().sort((a, b) => {
+    const ea = firstDayOf(a), eb = firstDayOf(b);
+    return ea !== eb ? ea - eb : a.id - b.id;
+  });
+
+  const year = new Date(minDay).getFullYear();
+  let start = clashDayOf(year, 1, 1);
+  if (start > minDay) start = minDay;
+  const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+
+  const rowsHtml = [];
+  for (let t = start; t <= maxDay; t = addDays(t, 1)) {
+    const d = new Date(t);
+    let confirmedActive = 0, anyActive = 0;
+    const cells = cols.map(s => {
+      const evs = cellEvents[s.id][t] || [];
+      if (evs.length) anyActive++;
+      if (evs.some(e => !e.tentative)) confirmedActive++;
+      const uniq = [];
+      for (const e of evs) {
+        const key = e.type + (e.tentative ? '?' : '');
+        if (!uniq.find(u => u.key === key)) uniq.push({ key, type: e.type, tentative: e.tentative });
+      }
+      return `<td>${uniq.map(e => `<span class="cal-ev ${examTypeClass(e.type)}${e.tentative ? ' is-tbd' : ''}" title="${s.university} ${e.type}${e.tentative ? '（时间待定）' : ''}">${s.short_name || s.university}(${e.type}${e.tentative ? '?' : ''})</span>`).join('')}</td>`;
+    }).join('');
+    const md = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const rowCls = confirmedActive >= 2 ? 'is-clash' : (anyActive >= 2 ? 'is-maybe' : '');
+    rowsHtml.push(`<tr class="${rowCls}">
+      <th class="cal-date">${md}<small>周${weekdays[d.getDay()]}</small></th>${cells}</tr>`);
+  }
+
+  const headCells = cols.map(s => `<th title="${s.university}">${s.short_name || s.university}</th>`).join('');
   el.innerHTML = `
-    <div class="clash-head">⚠️ 2027 考试撞期提醒
-      <span>确定 ${sure.length} 对 · 可能 ${maybe.length} 对；“可能”指仅公布“上旬/中旬”区间或标注“预计/暂定”，待确认后转为确定</span>
+    <div class="clash-head">📅 2027 考试日历（纵轴日期 × 横轴高校）
+      <span>确定撞期 ${pairs.filter(p => p.level === 'sure').length} 对 · 可能 ${pairs.filter(p => p.level === 'maybe').length} 对 · 红底行 = 当天 ≥2 所确定考试 · 黄底 = 仅待定日期重叠</span>
     </div>
-    <div class="clash-grid">${sure.map(card).join('')}${maybe.map(card).join('')}</div>`;
+    <div class="cal-legend">
+      <span><i class="cal-dot ev-bi"></i>笔 = 笔试</span>
+      <span><i class="cal-dot ev-mian"></i>面 = 面试</span>
+      <span><i class="cal-dot ev-kao"></i>考 = 考核（简章未分笔/面）</span>
+      <span><i class="cal-dot ev-dai"></i>? = 日期/场次待定</span>
+    </div>
+    <div class="cal-scroll">
+      <table class="cal-table">
+        <thead><tr><th class="cal-date cal-date-col">日期</th>${headCells}</tr></thead>
+        <tbody>${rowsHtml.join('')}</tbody>
+      </table>
+    </div>`;
 }
 
 function clashNamesText(s) {
