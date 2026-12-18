@@ -585,6 +585,7 @@
   .cal-sheet thead th.cal-date-col { z-index: 3; }
   .cal-sheet td.cal-empty { background: #fff; }
   .cal-sheet td.cal-cell { font-weight: 700; color: #111827; white-space: nowrap; }
+  .cal-sheet td.cal-cell.is-tbd { border-style: dashed; }
   .cal-sheet td.cal-s1 { background: #f4a7a7; }
   .cal-sheet td.cal-s2 { background: #d9ead3; }
   .cal-sheet td.cal-s3 { background: #ffe599; }
@@ -1054,7 +1055,7 @@ function renderClashPanel() {
   const allPubs = DATA.filter(has2027);
   const colInfo = allPubs.map(s => ({ s, events: parseExamEvents2027(s) }));
   // 只把「已明确笔试/面试日期」的高校列入日历
-  const eligible = colInfo.filter(x => x.events.some(e => (e.type === '笔' || e.type === '面') && !e.tentative));
+  const eligible = colInfo.filter(x => x.events.some(e => e.type !== '待'));
   const excluded = colInfo.filter(x => !eligible.includes(x));
 
   if (!eligible.length) {
@@ -1085,12 +1086,15 @@ function renderClashPanel() {
 
   const labelFor = (evs, short) => {
     if (!evs.length) return null;
-    const hasBi = evs.some(e => e.type === '笔' && !e.tentative);
-    const hasMian = evs.some(e => e.type === '面' && !e.tentative);
-    if (hasBi && hasMian) return short;
-    if (hasBi) return short + '笔试';
-    if (hasMian) return short + '面试';
-    return short;
+    const hasBi = evs.some(e => e.type === '笔');
+    const hasMian = evs.some(e => e.type === '面');
+    const tentative = evs.every(e => e.tentative);
+    let base;
+    if (hasBi && hasMian) base = short;
+    else if (hasBi) base = short + '笔试';
+    else if (hasMian) base = short + '面试';
+    else base = short;
+    return tentative ? base + '?' : base;
   };
 
   // 每列把连续且文案相同的日期合并成一个色块（rowspan）
@@ -1113,7 +1117,7 @@ function renderClashPanel() {
     const cells = cols.map((s, ci) => {
       const blocks = blocksPerCol[ci];
       const bl = blocks.find(b => b.start === i);
-      if (bl) return `<td class="cal-cell cal-s${(ci % 7) + 1}" rowspan="${bl.end - bl.start + 1}">${bl.label}</td>`;
+      if (bl) return `<td class="cal-cell cal-s${(ci % 7) + 1}${bl.label.endsWith('?') ? ' is-tbd' : ''}" rowspan="${bl.end - bl.start + 1}">${bl.label}</td>`;
       if (blocks.some(b => i > b.start && i <= b.end)) return '';
       return '<td class="cal-empty"></td>';
     }).join('');
