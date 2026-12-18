@@ -615,15 +615,7 @@
 
   <section class="kpi-grid" id="kpis"></section>
 
-  <section class="limit-guide" aria-label="外语保送院校兼报规则说明">
-    <div class="limit-guide-title">
-      <strong>🧭 一次能报几所学校？</strong>
-      <span>先看院校限报，再核对报名系统与考试时间；以下为 2026 基准，2027 规则待新简章确认。</span>
-    </div>
-    <div class="limit-step"><b>① 组合按最严格规则计算</b>已知可同时报考上限 = 组合内各校明确上限的最小值，且仍须满足其他学校与报名系统要求。</div>
-    <div class="limit-step"><b>② 当前唯一的明确数量限制</b>2026 年<strong>对外经贸大学限报 3 所院校（含本校）</strong>；组合中包含该校时，院校志愿总数不能超过 3 所。</div>
-    <div class="limit-step"><b>③ “未明确”不等于“不限报”</b>其余高校当前收录材料未见明确院校数量限制；专业志愿数不是院校限报数，考试撞期也会影响实际兼报。</div>
-  </section>
+
 
   <section class="clash-panel" id="clashPanel" aria-live="polite"></section>
 
@@ -785,16 +777,6 @@ function renderKPIs(rows) {
       <div class="kpi-sub">早批 ${earlyCount} 所 ｜ 中晚批 ${rows.length - earlyCount} 所</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">2026某外累计报考人次</div>
-      <div class="kpi-value">${totalApplied}</div>
-      <div class="kpi-sub">含部分同学兼报多所高校</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">2026某外合计录取人数</div>
-      <div class="kpi-value">${totalAdmitted}</div>
-      <div class="kpi-sub">含第一批录取及放弃后递补</div>
-    </div>
-    <div class="kpi-card">
       <div class="kpi-label">阳光高考统一报名高校</div>
       <div class="kpi-value">${chsiCount} 所</div>
       <div class="kpi-sub">其余采用高校自建系统或邮箱</div>
@@ -808,11 +790,6 @@ function renderKPIs(rows) {
       <div class="kpi-label">2027确定撞期组合</div>
       <div class="kpi-value" style="color:#b91c1c">${clashSureCount} <span style="font-size:13px;font-weight:400;color:#64748b">对</span></div>
       <div class="kpi-sub">${clashSureCount ? '详见上方“考试撞期提醒”' : '暂无确定撞期'}</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">2026明确院校限报高校</div>
-      <div class="kpi-value">${explicitLimitCount} 所</div>
-      <div class="kpi-sub">其余 ${rows.length - explicitLimitCount} 所未见明确数量 ≠ 不限报</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">无笔试（纯面试）高校</div>
