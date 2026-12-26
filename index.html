@@ -597,6 +597,11 @@
   .cal-refresh { border: 1px solid #f59e0b; background: #fff; color: #92400e; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
   .cal-refresh:hover { background: #fef3c7; }
   .cal-refresh:disabled { opacity: .6; cursor: default; }
+  .link-btn { border: none; background: none; color: #2563eb; font-size: 12px; cursor: pointer; padding: 0; text-decoration: underline; }
+  .uc-drag { flex-shrink: 0; width: 16px; color: #94a3b8; font-size: 15px; line-height: 1.3; cursor: grab; user-select: none; letter-spacing: -2px; }
+  .uc-drag:active { cursor: grabbing; }
+  .uni-card[draggable="true"] { cursor: default; }
+  .uni-card.is-dragging { opacity: .45; outline: 2px dashed #0d9488; outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -661,6 +666,7 @@
     <div class="mobile-sort-wrap">
       <select id="mobileSort">
         <option value="published:asc" selected>排序：2027已发布优先（默认）</option>
+        <option value="custom:asc">排序：手动编排（拖动卡片）</option>
         <option value="id:asc">排序：序号升序</option>
         <option value="sw_applied:desc">排序：2026某外报名从高到低</option>
         <option value="sw_admitted:desc">排序：2026某外录取从高到低</option>
@@ -672,6 +678,7 @@
     </div>
     <button class="btn" id="resetBtn">重置</button>
     <button class="btn btn-primary" id="exportCsvBtn">导出当前筛选 CSV</button>
+    <button class="link-btn" id="clearOrderBtn" type="button" style="display:none;" title="清除手动编排，恢复默认排序">恢复默认排序</button>
     <span class="count-info" id="countInfo"></span>
   </section>
 
@@ -703,6 +710,15 @@ const DATA = [{"id": 1, "short_name": "北大", "university": "北京大学", "c
 
 let sortKey = 'published';
 let sortAsc = true;
+const CARD_ORDER_KEY = 'baosong2027.cardOrder.v1';
+let customOrder = [];
+(function loadCardOrder() {
+  try {
+    const v = JSON.parse(localStorage.getItem(CARD_ORDER_KEY) || '[]');
+    if (Array.isArray(v)) customOrder = v.filter(x => typeof x === 'number');
+    if (customOrder.length) sortKey = 'custom';
+  } catch (e) { customOrder = []; }
+})();
 
 function parseRate(r) {
   if (!r || r === '—') return -1;
@@ -741,6 +757,10 @@ function getFiltered() {
     }
     return true;
   }).sort((a, b) => {
+    if (sortKey === 'custom') {
+      const ia = customOrder.indexOf(a.id), ib = customOrder.indexOf(b.id);
+      return (ia < 0 ? 1e6 + a.id : ia) - (ib < 0 ? 1e6 + b.id : ib);
+    }
     if (sortKey === 'published') {
       const pa = has2027(a) ? 0 : 1, pb = has2027(b) ? 0 : 1;
       return pa !== pb ? pa - pb : a.id - b.id;
@@ -1172,7 +1192,14 @@ function renderTable() {
   const rows = getFiltered();
   renderClashPanel();
   renderKPIs(rows);
-  document.getElementById('countInfo').textContent = `当前显示 ${rows.length} / ${DATA.length} 所高校`;
+  document.getElementById('countInfo').textContent = `当前显示 ${rows.length} / ${DATA.length} 所高校${sortKey === 'custom' ? ' · 手动编排模式（拖动卡片调整）' : ' · 可拖动卡片调整顺序'}`;
+  const sortSel = document.getElementById('mobileSort');
+  if (sortSel) {
+    const want = sortKey === 'custom' ? 'custom:asc' : sortKey === 'published' ? 'published:asc' : `${sortKey}:${sortAsc ? 'asc' : 'desc'}`;
+    if (sortSel.value !== want && [...sortSel.options].some(o => o.value === want)) sortSel.value = want;
+  }
+  const clearOrderBtn = document.getElementById('clearOrderBtn');
+  if (clearOrderBtn) clearOrderBtn.style.display = sortKey === 'custom' ? '' : 'none';
 
   const grid = document.getElementById('cardsGrid');
   grid.innerHTML = rows.map(s => {
@@ -1181,9 +1208,10 @@ function renderTable() {
       : `<span class="badge badge-late">中晚批</span>`;
     const statusCls = has2027(s) ? 'badge-2027' : 'badge-wait';
     return `
-      <article class="uni-card ${has2027(s) ? 'is-published' : 'is-pending'}">
+      <article class="uni-card ${has2027(s) ? 'is-published' : 'is-pending'}" draggable="true" data-id="${s.id}">
         <div class="uc-head">
-          <div>
+          <span class="uc-drag" title="按住拖动调整卡片顺序">⋮⋮</span>
+          <div style="flex:1;min-width:0">
             <div class="uc-title"><span class="uc-id">${s.id}</span>${s.university}<span class="uc-short">${s.short_name}</span></div>
             <div class="uni-sub">${s.city} · ${s.tier} · ${s.batch_window}</div>
           </div>
@@ -1383,6 +1411,64 @@ document.getElementById('exportCsvBtn').onclick = () => {
   a.download = '2026高校外语保送招生台账_筛选导出.csv';
   a.click();
 };
+
+(function initCardDrag() {
+  const grid = document.getElementById('cardsGrid');
+  if (!grid) return;
+  let dragEl = null;
+
+  grid.addEventListener('dragstart', e => {
+    const card = e.target.closest ? e.target.closest('.uni-card') : null;
+    if (!card || !grid.contains(card)) return;
+    dragEl = card;
+    card.classList.add('is-dragging');
+    if (e.dataTransfer) {
+      e.dataTransfer.effectAllowed = 'move';
+      try { e.dataTransfer.setData('text/plain', card.dataset.id || ''); } catch (_) {}
+    }
+  });
+
+  grid.addEventListener('dragover', e => {
+    if (!dragEl) return;
+    e.preventDefault();
+    if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    const target = under && under.closest ? under.closest('.uni-card') : null;
+    if (!target || target === dragEl || !grid.contains(target)) return;
+    const rect = target.getBoundingClientRect();
+    const after = e.clientY > rect.top + rect.height / 2;
+    grid.insertBefore(dragEl, after ? target.nextSibling : target);
+  });
+
+  grid.addEventListener('drop', e => { if (dragEl) e.preventDefault(); });
+
+  grid.addEventListener('dragend', () => {
+    if (!dragEl) return;
+    dragEl.classList.remove('is-dragging');
+    dragEl = null;
+    const domIds = [...grid.querySelectorAll('.uni-card')].map(c => Number(c.dataset.id)).filter(Boolean);
+    if (!domIds.length) return;
+    const rest = DATA.map(s => s.id).filter(id => !domIds.includes(id));
+    customOrder = domIds.concat(rest);
+    try { localStorage.setItem(CARD_ORDER_KEY, JSON.stringify(customOrder)); } catch (_) {}
+    sortKey = 'custom';
+    sortAsc = true;
+    const sel = document.getElementById('mobileSort');
+    if (sel) sel.value = 'custom:asc';
+    renderTable();
+  });
+
+  const clearBtn = document.getElementById('clearOrderBtn');
+  if (clearBtn) clearBtn.onclick = () => {
+    customOrder = [];
+    try { localStorage.removeItem(CARD_ORDER_KEY); } catch (_) {}
+    sortKey = 'published';
+    sortAsc = true;
+    const sel = document.getElementById('mobileSort');
+    if (sel) sel.value = 'published:asc';
+    renderTable();
+  };
+})();
 
 renderTable();
 </script>
