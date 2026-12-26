@@ -1,12 +1,12 @@
 {
   "meta": {
-    "title": "2026年40所高校外语类保送生招生简章结构化台账（2027年采集基准）",
+    "title": "2026年40所高校基准+2027年补充高校外语类保送生招生简章结构化台账（2027年采集基准）",
     "baseline_source": "某外2026年外语保送录取率表（40所高校）",
     "baseline_note": "某外录取人数包含部分高校第一批录取的人数，及放弃后递补的人数总和。",
     "unified_platform": "https://gaokao.chsi.com.cn/zzbm/bssbm/",
-    "total_schools": 40,
+    "total_schools": 41,
     "generated_at": "2026-12-01",
-    "last_check": "2026-12-25",
+    "last_check": "2026-12-26",
     "published_2027": [
       {
         "id": 1,
@@ -79,9 +79,19 @@
         "publish_date": "2026-12-17"
       },
       {
+        "id": 16,
+        "university": "同济大学",
+        "publish_date": "2026-12-26"
+      },
+      {
         "id": 17,
         "university": "上海财经大学",
         "publish_date": "2026-12-15"
+      },
+      {
+        "id": 22,
+        "university": "华东师范大学",
+        "publish_date": "2026-12-25"
       },
       {
         "id": 24,
@@ -92,9 +102,14 @@
         "id": 32,
         "university": "电子科技大学",
         "publish_date": "2026-12-25"
+      },
+      {
+        "id": 41,
+        "university": "哈尔滨工业大学",
+        "publish_date": "2026-12-25"
       }
     ],
-    "synced_at": "2026-12-25"
+    "synced_at": "2026-12-26"
   },
   "schools": [
     {
@@ -740,18 +755,18 @@
       "source_url": "https://bkzs-h5.tongji.edu.cn/policy/detail?id=6954e8c2749cbc00014fd683",
       "column_url": "https://bkzs.tongji.edu.cn",
       "chsi_url": "",
-      "status_2027": "待发布（监控中）",
-      "publish_date_2027": "",
-      "signup_window_2027": "",
-      "application_limit_2027": "",
+      "status_2027": "已发布（2026-12-26）",
+      "publish_date_2027": "2026-12-26",
+      "signup_window_2027": "2026-12-28 至 2027-01-08（阳光高考特殊类型招生信息服务平台）",
+      "application_limit_2027": "未见明确院校数量限制；英语语种可填1-2个专业志愿并选择是否服从调剂，德语/日语语种仅限对应专业",
       "application_limit_count_2027": null,
-      "application_limit_note_2027": "",
-      "exam_date_2027": "",
-      "plan_2027": "",
-      "source_url_2027": "",
-      "notes_2027": "",
+      "application_limit_note_2027": "2027简章未写明可报高校数量；仅规定校内专业志愿（英语语种1-2个专业志愿并可选服从调剂，德语/日语语种仅填对应专业）。未见明确数量不等于不限报，仍须服从报名系统与其他高校、考试时间约束。",
+      "exam_date_2027": "笔试 2027-01-16；面试 2027-01-19",
+      "plan_2027": "上限34人：德语（全球胜任力外语人才实验区）0-25（德语0-8、英语0-17）、日语（全球胜任力外语人才实验区）0-9（日语0-3、英语0-6）",
+      "source_url_2027": "https://bkzs.tongji.edu.cn/examination/constitutionDetail?id=6b2cdfbe822d3d00017d4adc",
+      "notes_2027": "较2026年：简章发布提前5天（2025-12-31→2026-12-26），报名提前（1/2~1/12→12/28~1/8）；笔试由01-19提前至01-16，面试由01-21提前至01-19；计划仍上限34人（德语25、日语9），专业仍为德语/日语两个全球胜任力实验区，语种名额明列（德语高起点0-8、英语0-17；日语高起点0-3、英语0-6）；笔试语数各50+外语100、面试100，按分数优先遵循志愿；入校后不实行转专业。",
       "exam_location_2026": "同济大学四平路校区（上海市杨浦区四平路1239号）",
-      "exam_location_2027": ""
+      "exam_location_2027": "同济大学四平路校区（上海市杨浦区四平路1239号）"
     },
     {
       "id": 17,
@@ -986,18 +1001,18 @@
       "source_url": "https://xxgk.ecnu.edu.cn/46/3a/c29049a738874/page.htm",
       "column_url": "",
       "chsi_url": "https://gaokao.chsi.com.cn/zzbm/xxgk/detailXx.action?xxId=vdpyh0q7w5dz87c8",
-      "status_2027": "待发布（监控中）",
-      "publish_date_2027": "",
-      "signup_window_2027": "",
-      "application_limit_2027": "",
+      "status_2027": "已发布（2026-12-25）",
+      "publish_date_2027": "2026-12-25",
+      "signup_window_2027": "2026-12-28 12:00 至 2027-01-07 12:00（阳光高考特殊类型招生报名系统）；1月11日查审核结果，1月14日16时起打印准考证",
+      "application_limit_2027": "未见明确院校数量限制；高起点可填1个专业志愿，零起点可填1-5个专业志愿，两类只能选一种",
       "application_limit_count_2027": null,
-      "application_limit_note_2027": "",
-      "exam_date_2027": "",
-      "plan_2027": "",
-      "source_url_2027": "",
-      "notes_2027": "",
+      "application_limit_note_2027": "2027简章未写明可报高校数量；仅规定校内专业志愿（高起点1个专业志愿、零起点1-5个专业志愿，只能选报其中一种类型）。未见明确数量不等于不限报，仍须服从报名系统与其他高校、考试时间约束。",
+      "exam_date_2027": "笔试 2027-01-16；面试 2027-01-16 至 01-17",
+      "plan_2027": "总30人：高起点（法语2、日语2、俄语2、西班牙语2、德语2，共10人）；零起点（法语6、日语3、俄语2、西班牙语5、德语4，共20人）；高起点与零起点计划可按实际校测人数互调",
+      "source_url_2027": "https://zsb.ecnu.edu.cn/3f/ea/c37583a802794/page.htm",
+      "notes_2027": "较2026年：简章发布提前6天（12-31→12-25），报名提前（1/4 12:00~1/12 09:00→12/28 12:00~1/7 12:00）；笔试仍为01-16，面试由01-17调整为01-16至01-17；计划仍30人但结构变化，新增德语（高起点2、零起点4，与人文地理与城乡规划双学位），其余法语/日语/俄语/西班牙语计划有调整；笔试语数外各100、面试100，综合分=笔试×0.6+面试×3×0.4不变；入校后不得转入小语种以外专业。",
       "exam_location_2026": "华东师范大学普陀校区（上海市普陀区中山北路3663号）",
-      "exam_location_2027": ""
+      "exam_location_2027": "华东师范大学普陀校区（上海市普陀区中山北路3663号，具体见准考证/公告）"
     },
     {
       "id": 23,
@@ -1736,6 +1751,47 @@
       "notes_2027": "",
       "exam_location_2026": "线上远程面试（腾讯会议，无线下考点）",
       "exam_location_2027": ""
+    },
+    {
+      "id": 41,
+      "short_name": "哈工大",
+      "university": "哈尔滨工业大学",
+      "city": "哈尔滨",
+      "tier": "985/双一流",
+      "batch_window": "早批（12月底-1月上旬）",
+      "sw_applied": null,
+      "sw_admitted": null,
+      "sw_rate": "—",
+      "sw_min_rank": null,
+      "publish_date_2026": "",
+      "plan_2026": "未收录（2026基准40所之外）",
+      "majors_2026": "",
+      "signup_platform": "阳光高考特殊类型平台",
+      "signup_window_2026": "",
+      "application_limit_2026": "",
+      "application_limit_count_2026": null,
+      "application_limit_note_2026": "",
+      "exam_format": "现场综合面试（无笔试）",
+      "exam_subjects": "综合面试",
+      "exam_date_2026": "",
+      "scoring_rule": "按测试成绩和招生计划择优录取",
+      "major_transfer_rule": "不得转入小语种以外的专业",
+      "source_title": "哈尔滨工业大学2027年外语类保送生招生简章",
+      "source_url": "https://zsb.hit.edu.cn/",
+      "column_url": "https://zsb.hit.edu.cn/",
+      "chsi_url": "",
+      "status_2027": "已发布（2026-12-25）",
+      "publish_date_2027": "2026-12-25",
+      "signup_window_2027": "2026-12-25 至 2027-01-04（阳光高考特殊类型招生报名平台）；2027-01-05 查审核结果，01-06 确认考试并缴测试费300元",
+      "application_limit_2027": "未见明确院校数量限制；仅招俄语专业",
+      "application_limit_count_2027": null,
+      "application_limit_note_2027": "2027简章未写明可报高校数量；仅招俄语专业（计划30人、物理类选考必选物理、测试语种英语或俄语）。未见明确数量不等于不限报，仍须服从报名系统与其他高校、考试时间约束。",
+      "exam_date_2027": "现场综合面试 2027-01-09（地点哈尔滨市，具体要求另行通知）",
+      "plan_2027": "30人（仅俄语专业；物理类，选考科目必选物理；测试语种英语或俄语）",
+      "source_url_2027": "https://zsb.hit.edu.cn/2026/1225/c23837a409936/page.htm",
+      "notes_2027": "2027新增补充高校（不在原2026年40所基准录取数据内，故2026某外报名/录取/排名为空）：12-25 发布，报名 12-25 至 01-04，仅招俄语专业30人（物理类必选物理，测试语种英语或俄语），审核结果01-05查询、01-06缴费300元，现场综合面试 2027-01-09 于哈尔滨市；可选“俄语—火箭系统与航天”2+3双学位联合培养；不得转入小语种以外专业。",
+      "exam_location_2026": "",
+      "exam_location_2027": "哈尔滨市（具体考点另行通知）"
     }
   ]
 }
