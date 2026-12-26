@@ -773,7 +773,7 @@ function renderKPIs(rows) {
   document.getElementById('kpis').innerHTML = `
     <div class="kpi-card">
       <div class="kpi-label">筛选高校数</div>
-      <div class="kpi-value">${rows.length} <span style="font-size:13px;font-weight:400;color:#64748b">/ 40 所</span></div>
+      <div class="kpi-value">${rows.length} <span style="font-size:13px;font-weight:400;color:#64748b">/ ${DATA.length} 所</span></div>
       <div class="kpi-sub">早批 ${earlyCount} 所 ｜ 中晚批 ${rows.length - earlyCount} 所</div>
     </div>
     <div class="kpi-card">
