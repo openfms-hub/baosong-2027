@@ -6,7 +6,7 @@
     "unified_platform": "https://gaokao.chsi.com.cn/zzbm/bssbm/",
     "total_schools": 41,
     "generated_at": "2026-12-01",
-    "last_check": "2026-12-28",
+    "last_check": "2026-12-29",
     "published_2027": [
       {
         "id": 1,
@@ -89,6 +89,16 @@
         "publish_date": "2026-12-15"
       },
       {
+        "id": 18,
+        "university": "北京航空航天大学",
+        "publish_date": "2026-12-28"
+      },
+      {
+        "id": 20,
+        "university": "北京语言大学",
+        "publish_date": "2026-12-29"
+      },
+      {
         "id": 22,
         "university": "华东师范大学",
         "publish_date": "2026-12-25"
@@ -107,14 +117,9 @@
         "id": 41,
         "university": "哈尔滨工业大学",
         "publish_date": "2026-12-25"
-      },
-      {
-        "id": 18,
-        "university": "北京航空航天大学",
-        "publish_date": "2026-12-28"
       }
     ],
-    "synced_at": "2026-12-28"
+    "synced_at": "2026-12-29"
   },
   "schools": [
     {
@@ -924,18 +929,18 @@
       "source_url": "https://zsb.blcu.edu.cn/info/1371/18151.htm",
       "column_url": "https://zsb.blcu.edu.cn/info/1051/18161.htm",
       "chsi_url": "",
-      "status_2027": "待发布（监控中）",
-      "publish_date_2027": "",
-      "signup_window_2027": "",
-      "application_limit_2027": "",
+      "status_2027": "已发布（2026-12-29）",
+      "publish_date_2027": "2026-12-29",
+      "signup_window_2027": "即日起至 2027-01-10（保送生报名系统 gaokao.chsi.com.cn/bssbm/，无需邮寄纸质材料）；2027-01-11 起可登录报名平台确认考试安排、安装调试系统并参加模拟考试",
+      "application_limit_2027": "未见明确院校数量限制；校内可填报6个专业志愿，服从调剂者调剂至其他专业录取",
       "application_limit_count_2027": null,
-      "application_limit_note_2027": "",
-      "exam_date_2027": "",
-      "plan_2027": "",
-      "source_url_2027": "",
-      "notes_2027": "",
+      "application_limit_note_2027": "2027简章未写明可报高校数量；仅规定校内可填报6个专业志愿，专业优先录取、服从调剂者可调剂。未见明确数量不等于不限报，仍须服从报名系统与其他高校、考试时间约束。",
+      "exam_date_2027": "2027-01-14（线上面试：中英双语综合面试）",
+      "plan_2027": "50人（外国语言文学类（小语种）分流专业为法语、西班牙语、阿拉伯语；具体专业目录以报名系统为准）",
+      "source_url_2027": "https://www.eol.cn/kaoshi/gaokao/gxzx/202612/t20261229_2811918.shtml",
+      "notes_2027": "较2026年：简章发布 2026-12-29；报名截止由 2026-01-08 延后至 2027-01-10（2027-01-11 起确认考试安排并参加模拟考试）；计划由“约50人”明确为 50 人；考核仍为 2027-01-14 线上面试、中英双语综合面试；明确可在报名系统填报 6 个专业志愿，按“专业优先”录取、服从调剂可调剂；外国语言文学类（小语种）分流专业为法语、西班牙语、阿拉伯语；入校后不得转入小语种以外专业。",
       "exam_location_2026": "线上远程面试（无线下考点）",
-      "exam_location_2027": ""
+      "exam_location_2027": "线上远程面试（无线下考点）"
     },
     {
       "id": 21,
